@@ -11,33 +11,31 @@ import {
   IndianRupee,
   Clock,
 } from "lucide-react";
-import { money, places, median, type Flat } from "@/lib/model";
+import { money, median, type Flat } from "@/lib/model";
 import SearchBar from "./filters/Search";
 export default function Home({
   today,
   data,
-  demo,
   last,
   cards,
   geo,
 }: {
   today: string;
   data: Flat[];
-  demo: boolean;
   last?: string;
   cards: React.ReactNode;
   geo: React.ReactNode;
 }) {
   const stats = [
-    ["Active apartments", data.length, Building2],
+    ["Recent ads", data.length, Building2],
     ["Localities", new Set(data.map((p) => p.locality)).size, MapPin],
-    [
-      "Connected sources",
-      demo ? 0 : new Set(data.map((p) => p.source)).size,
-      Database,
-    ],
+    ["Ad sources", new Set(data.map((p) => p.source)).size, Database],
     ["Median rent / mo", money(median(data.map((p) => p.rent))), IndianRupee],
-    ["Last sync", last?.slice(0, 10) || "No sync yet", Clock],
+    [
+      "Latest update",
+      last?.slice(0, 10) || data[0]?.checked.slice(0, 10) || "—",
+      Clock,
+    ],
   ] as const;
   return (
     <>
@@ -78,7 +76,7 @@ export default function Home({
       </div>
       <main>
         <Rentals today={today} preview />
-        <h2>{demo ? "Explore the demo catalogue" : "Explore apartments"}</h2>
+        <h2>Explore apartments</h2>
         <SearchBar hero />
         <div className="stats">
           {stats.map(([k, v, I]) => (
@@ -92,36 +90,21 @@ export default function Home({
           ))}
         </div>
         <div className="row">
-          <h2>{demo ? "Demo apartments" : "Featured apartments"}</h2>
+          <h2>Featured apartments</h2>
           <Link href="/explore">
             View all <ArrowRight />
           </Link>
         </div>
         {cards}
-        <h2>{demo ? "Demo localities" : "Popular localities"}</h2>
-        <div className="wrap">
-          {places.map((x) => (
-            <Link
-              className="chip"
-              key={x}
-              href={"/locality/" + encodeURIComponent(x)}
-            >
-              {x}
-            </Link>
-          ))}
-        </div>
         <div className="row">
-          <h2>{demo ? "Demo neighbourhoods" : "Explore the neighbourhood"}</h2>
-          <Link href={demo ? "/map?demo=1" : "/map"}>Full map →</Link>
+          <h2>Explore neighbourhoods</h2>
+          <Link href="/map">Full map →</Link>
         </div>
         {geo}
         <h2>How it works</h2>
         <section>
           Search by budget and locality, compare costs and follow the original
           link to verify availability.{" "}
-          {demo
-            ? "The explorer, map and insights use synthetic examples. Recent ads open separately on Housing.com."
-            : ""}{" "}
           <Link href="/sources">Data sources →</Link>
         </section>
         <h2>Rental market insights</h2>

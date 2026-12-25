@@ -24,4 +24,4 @@ Rounded locations are neighbourhood references or local landmarks, never apartme
 - Sector 16C, Greater Noida West · 28.622, 77.426 https://www.geocords.com/place/gh-04-sector-16c-gaur-city-2-greater-noida-chipyana-khurd-urf-tigri-uttar-pradesh-201318-india-5108/
 - Sector 49 · 28.564, 77.367 https://www.coordinatesfinder.com/coordinates/571257-sector-49-noida
 - Sector 78 · 28.561, 77.385 https://en.wikipedia.org/wiki/Sector_78%2C_Noida
-- Sector 119 · 28.588, 77.399 https://india.worldplaces.me/view-place/40981520-sector-119-noida.html
+- Sector 119 · 28.588, 77.399 https://india.worldplaces.me/view-place/40981520-sector-119-noida.htmlSatellite mode uses [EOX Sentinel-2 cloudless 2025](https://cloudless.eox.at/license-non-commercial) for non-commercial use. Retain the visible attribution and licence. Pins represent approximate localities in directory mode.

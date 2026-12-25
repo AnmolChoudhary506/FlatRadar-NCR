@@ -220,7 +220,6 @@ export default function Rentals({
         <section>
           These links come from public search results. Individual ads may have
           expired or refer to the same apartment. No portal feed is connected.
-          The demo catalogue is separate.
         </section>
       )}
     </div>

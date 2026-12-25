@@ -1,4 +1,4 @@
-import { listing, amenities, type Flat } from "./model";
+import { listing, amenities, type Flat } from "../lib/model";
 const sectors: [string, number, number][] = [
   ["Sector 137", 77.4105, 28.509],
   ["Sector 75", 77.3807, 28.576],

@@ -1,5 +1,14 @@
 export default {
   devIndicators: false,
+  async redirects() {
+    return [
+      {
+        source: "/property/demo-:id",
+        destination: "/rentals",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

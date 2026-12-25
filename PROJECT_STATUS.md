@@ -23,3 +23,6 @@ Renamed the website to 1 bhk flat for Ankit bhai. Local production build, lint, 
 Added Browse flats by area on home and rentals with counts from unexpired external ads and exact city/locality filters. Local lint, types, build, eight unit tests and eleven browser tests passed.
 Monthly asking rent added to all 73 external ads using the indexed rent field for each exact source URL. Cards, previews and map popups display INR per month. Future missing prices will be marked unavailable. Daily search updated. Local build, lint, TypeScript, eight unit tests and twelve Chrome tests passed.
 Added cost and property detail panels for 73 rental ads, including 23 listed maintenance amounts. Missing fees yield partial estimates. Daily search updated. Local production build, type check, lint, nine Vitest and thirteen Chrome tests passed.
+
+## 2026-12-25 Satellite maps and rental directory
+Both maps support EOX satellite imagery. Sample properties are test fixtures only. Retired links redirect to rentals. Local API returned 73 distinct Housing.com links. Availability remains unverified. Local lint, type checks, production build, 9 unit tests and 15 browser tests passed.

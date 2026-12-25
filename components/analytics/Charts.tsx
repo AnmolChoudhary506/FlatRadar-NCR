@@ -43,7 +43,7 @@ export default function Charts({ data: d }: { data: Flat[] }) {
     Amenities: group(
       d.flatMap((p) => p.amenities.map((a) => [a, 1] as [string, number])),
     ),
-    "Daily additions": group(d.map((p) => [p.first.slice(0, 10), 1])),
+    "Ads by source date": group(d.map((p) => [p.first.slice(0, 10), 1])),
     "Recorded price changes · median ₹": group(
       d.flatMap((p) =>
         p.history.map(([t, r]) => [t.slice(0, 10), r] as [string, number]),
@@ -59,7 +59,7 @@ export default function Charts({ data: d }: { data: Flat[] }) {
       </p>
       <div className="wrap">
         {Object.entries({
-          Active: d.length,
+          Ads: d.length,
           "Median rent": money(median(rents)),
           Min: money(Math.min(...rents)),
           Max: money(Math.max(...rents)),
@@ -68,7 +68,7 @@ export default function Charts({ data: d }: { data: Flat[] }) {
             median(d.map((p) => (p.area ? p.rent / p.area : null))),
           ),
           "Median deposit": money(median(d.map((p) => p.deposit))),
-          "New today (UTC)": d.filter((p) =>
+          "Updated today (UTC)": d.filter((p) =>
             p.first.startsWith(new Date().toISOString().slice(0, 10)),
           ).length,
         }).map(([k, v]) => (

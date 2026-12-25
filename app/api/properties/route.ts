@@ -18,13 +18,12 @@ export async function GET(req: Request) {
     return Response.json({ error: "Invalid query" }, { status: 400 });
   try {
     const { page, bounds, id } = check.data,
-      { data, logs, demo } = await read(bounds),
+      { data, logs } = await read(bounds),
       items = search(data, q).filter(
         (p) => !id || id.split(",").includes(p.id),
       );
     return Response.json(
       {
-        demo,
         logs,
         total: items.length,
         median: median(items.map((p) => p.rent)),

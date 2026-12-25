@@ -1,3 +1,4 @@
+import { imagery, SatelliteCredit } from "./Satellite";
 import Street from "./Street";
 import * as gl from "maplibre-gl";
 import { useEffect, useRef, useState } from "react";
@@ -24,6 +25,7 @@ export default function Radar({
   hover?: string;
   target?: string;
 }) {
+  const [sat, setSat] = useState(false);
   const [fallback, setFallback] = useState(false);
   const box = useRef<HTMLDivElement>(null),
     map = useRef<gl.Map | null>(null),
@@ -61,6 +63,11 @@ export default function Radar({
       new gl.FullscreenControl({ container: box.current!.parentElement! }),
     );
     m.on("error", (e) => {
+      if ("sourceId" in e && e.sourceId === "satellite") {
+        setSat(false);
+        message("Satellite unavailable · Street view restored");
+        return;
+      }
       if (/worker failed/i.test(e.error.message)) setFallback(true);
       else message("Some map data unavailable");
     });
@@ -173,13 +180,7 @@ export default function Radar({
             }
             link.href = "/property/" + x.id;
             link.textContent =
-              (x.demo ? "Demo Listing · " : "") +
-              x.title +
-              " · " +
-              money(x.rent) +
-              " · " +
-              x.accuracy +
-              " →";
+              x.title + " · " + money(x.rent) + " · " + x.accuracy + " →";
             list.append(link);
             if (x.url) {
               const a = document.createElement("a");
@@ -233,6 +234,51 @@ export default function Radar({
       });
     }
   }, [focus]);
+  useEffect(() => {
+    const m = map.current;
+    if (!m || fallback) return;
+    function apply() {
+      if (!m) return;
+      if (sat && !m.getSource("satellite")) {
+        m.addSource("satellite", {
+          type: "raster",
+          tiles: [imagery],
+          tileSize: 256,
+          maxzoom: 14,
+        });
+        const firstLabel = m
+          .getStyle()
+          .layers.find((l) => l.type === "symbol")?.id;
+        m.addLayer(
+          {
+            id: "satellite",
+            type: "raster",
+            source: "satellite",
+            paint: { "raster-fade-duration": 180 },
+          },
+          firstLabel,
+        );
+      }
+      if (m.getLayer("satellite"))
+        m.setLayoutProperty(
+          "satellite",
+          "visibility",
+          sat ? "visible" : "none",
+        );
+      if (m.getLayer("homes"))
+        m.setLayoutProperty(
+          "homes",
+          "visibility",
+          three && !sat ? "visible" : "none",
+        );
+    }
+    if (m.getLayer("homes") || m.isStyleLoaded() || m.getLayer("satellite"))
+      apply();
+    else m.once("load", apply);
+    return () => {
+      m.off("load", apply);
+    };
+  }, [sat, three, street, data, ads, fallback]);
   if (fallback)
     return (
       <Street
@@ -246,7 +292,11 @@ export default function Radar({
   return (
     <div className="mapbox" data-rendered={msg === "" ? "yes" : "pending"}>
       <div className="absolute inset-0" ref={box} />
+      {sat && <SatelliteCredit />}
       <div className="controls">
+        <button aria-pressed={sat} onClick={() => setSat(!sat)}>
+          Satellite
+        </button>
         <button
           onClick={() => {
             const m = map.current;
@@ -255,7 +305,7 @@ export default function Radar({
               m.setLayoutProperty(
                 "homes",
                 "visibility",
-                three ? "none" : "visible",
+                three || sat ? "none" : "visible",
               );
             setThree(!three);
           }}
@@ -265,6 +315,7 @@ export default function Radar({
         <button
           onClick={() => {
             setThree(true);
+            setSat(false);
             setStreet(!street);
           }}
         >
@@ -285,7 +336,10 @@ export default function Radar({
         </button>
       </div>
       <small className="legend">
-        {msg || "Zoom in for buildings · Heights estimated"}
+        {msg ||
+          (sat
+            ? "Sentinel-2 · 2025"
+            : "Zoom in for buildings · Heights estimated")}
       </small>
     </div>
   );

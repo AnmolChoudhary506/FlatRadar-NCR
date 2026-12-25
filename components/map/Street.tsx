@@ -1,4 +1,5 @@
 "use client";
+import { imagery, SatelliteCredit } from "./Satellite";
 import { useEffect, useRef, useState } from "react";
 import { money, type Flat } from "@/lib/model";
 import { areas } from "@/lib/areas";
@@ -23,6 +24,8 @@ export default function Street({
   hover?: string;
   target?: string;
 }) {
+  const [sat, setSat] = useState(false),
+    overlay = useRef<import("leaflet").TileLayer | null>(null);
   const box = useRef<HTMLDivElement>(null),
     map = useRef<import("leaflet").Map | null>(null),
     [failed, error] = useState(false);
@@ -51,6 +54,18 @@ export default function Street({
           if (!loaded) error(true);
         });
         layer.addTo(m);
+        const satellite = L.tileLayer(imagery, {
+          maxNativeZoom: 14,
+          maxZoom: 19,
+          zIndex: 4,
+        });
+        satellite.on("tileerror", () => {
+          if (!stopped) {
+            setSat(false);
+            satellite.remove();
+          }
+        });
+        overlay.current = satellite;
         const groups = new Map<
           string,
           { point: [number, number]; items: (Ad | Flat)[] }
@@ -103,11 +118,7 @@ export default function Street({
             const a = document.createElement("a");
             if ("rent" in x) {
               a.href = "/property/" + x.id;
-              a.textContent =
-                (x.demo ? "Demo Listing · " : "") +
-                x.title +
-                " · " +
-                money(x.rent);
+              a.textContent = x.title + " · " + money(x.rent);
             } else {
               a.href = x.url;
               a.target = "_blank";
@@ -136,6 +147,7 @@ export default function Street({
     return () => {
       stopped = true;
       resize?.disconnect();
+      overlay.current = null;
       map.current?.remove();
       map.current = null;
     };
@@ -154,8 +166,24 @@ export default function Street({
         ),
       );
   }, [hover]);
+  useEffect(() => {
+    const m = map.current,
+      layer = overlay.current;
+    if (m && layer) {
+      if (sat) layer.addTo(m);
+      else layer.remove();
+    }
+  }, [sat, ads, data]);
   return (
     <div className="mapbox street">
+      <button
+        className="satSwitch"
+        aria-pressed={sat}
+        onClick={() => setSat(!sat)}
+      >
+        Satellite
+      </button>
+      {sat && <SatelliteCredit />}
       <div
         ref={box}
         className="streetSurface"

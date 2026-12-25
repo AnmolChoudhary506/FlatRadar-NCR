@@ -57,7 +57,7 @@ export default function SearchBar({
         <input
           aria-label="Location"
           name="q"
-          list="areas"
+          list="search-areas"
           placeholder="Search sector, locality or society"
           defaultValue={q.get("q") || ""}
           onChange={(e) => {
@@ -72,7 +72,7 @@ export default function SearchBar({
           }}
         />
       </label>
-      <datalist id="areas">
+      <datalist id="search-areas">
         {places.map((x) => (
           <option key={x}>{x}</option>
         ))}
@@ -122,12 +122,12 @@ export default function SearchBar({
               )}
               {input("km", "Max metro distance (km)")}
               {input("floor", "Floor")}
-              {input("days", "Checked within days")}
+              {input("days", "Updated within days")}
               {input("available", "Available by", "date")}
               {select("agent", "Listed by", ["Owner", "Broker"])}
               {select("source", "Any source", sources)}
-              {input("since", "Added from", "date")}
-              {input("until", "Added through", "date")}
+              {input("since", "Updated from", "date")}
+              {input("until", "Updated through", "date")}
             </div>
             <div className="wrap">
               {amenities.map((a) => (
@@ -157,9 +157,7 @@ export default function SearchBar({
               <option key={s}>{s}</option>
             ))}
           </select>
-          {path === "/map" && q.get("demo") === "1" && (
-            <input type="hidden" name="demo" value="1" />
-          )}
+
           <input type="hidden" name="bounds" value={q.get("bounds") || ""} />
         </>
       )}

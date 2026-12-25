@@ -101,7 +101,7 @@ footer a {
   width: 34px;
   height: 34px;
 }
-.demo,
+.allAds,
 .photo span {
   font-size: 12px;
   border: 1px solid #f5b94245;
@@ -509,7 +509,7 @@ td a {
   .hamb {
     display: flex;
   }
-  .demo {
+  .allAds {
     margin-left: auto;
   }
   .heroSearch {
@@ -541,7 +541,7 @@ td a {
   .brand svg {
     width: 25px;
   }
-  .demo {
+  .allAds {
     font-size: 10px;
     padding: 4px 7px;
   }
@@ -977,4 +977,59 @@ td a {
 }
 .adDetails p {
   font-size: 12px;
+}
+.sourceHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px 0;
+  color: #9daec2;
+  font-size: 13px;
+}
+.satSwitch {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 1020;
+}
+.street .areaSearch {
+  top: 64px;
+}
+.controls button[aria-pressed="true"],
+.satSwitch[aria-pressed="true"] {
+  color: #092520;
+  background: var(--mint);
+}
+.satCredit {
+  position: absolute;
+  z-index: 1010;
+  bottom: 28px;
+  right: 8px;
+  max-width: min(420px, 94%);
+  background: #071321ed;
+  color: white;
+  border-radius: 6px;
+  padding: 6px 9px;
+  font-size: 11px;
+  line-height: 1.45;
+}
+.satCredit a {
+  display: inline;
+  font-size: inherit;
+  color: var(--mint);
+}
+.mapbox:has(.satCredit) .legend {
+  display: none;
+}
+@media (max-width: 640px) {
+  .controls {
+    flex-wrap: wrap;
+    max-width: calc(100% - 52px);
+  }
+  .satCredit {
+    bottom: 42px;
+  }
+  .allAds {
+    margin-left: auto;
+  }
 }

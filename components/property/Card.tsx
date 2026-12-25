@@ -44,7 +44,8 @@ export function facts(p: Flat) {
       .filter(Boolean)
       .join(" · "),
     Source: p.source,
-    Checked:
+    "Source date":
+      p.sourceDate ||
       new Date(p.checked).toLocaleString("en-IN", {
         timeZone: "Asia/Kolkata",
       }) + " IST",
@@ -70,8 +71,7 @@ export function Card({
 }) {
   const saved = a.saved.includes(p.id),
     comp = a.compare.includes(p.id),
-    prices = [p, ...(p.offers || [])].map((o) => o.rent),
-    i = Number(p.sourceId) % 4;
+    prices = [p, ...(p.offers || [])].map((o) => o.rent);
   return (
     <article
       onMouseEnter={() => hover?.(p.id)}
@@ -82,25 +82,18 @@ export function Card({
       className={focus ? "interactive" : ""}
     >
       <div
-        className="photo"
+        className={p.images.length ? "photo" : "sourceHead"}
         style={
-          p.demo
-            ? {
-                backgroundImage: "url(/rooms.webp)",
-                backgroundSize: "202% 202%",
-                backgroundPosition:
-                  (i % 2 ? "right" : "left") + " " + (i > 1 ? "bottom" : "top"),
-              }
-            : p.images.length
-              ? { backgroundImage: "url(" + JSON.stringify(p.images[0]) + ")" }
-              : {}
+          p.images.length
+            ? { backgroundImage: "url(" + JSON.stringify(p.images[0]) + ")" }
+            : {}
         }
       >
-        {p.demo ? (
-          <span>Demo Listing</span>
-        ) : !p.images.length ? (
-          "Image unavailable"
-        ) : null}
+        {!p.images.length && (
+          <span>
+            {p.source} · #{p.sourceId}
+          </span>
+        )}
         <button
           aria-label={saved ? "Unsave" : "Save"}
           className={saved ? "selected" : ""}

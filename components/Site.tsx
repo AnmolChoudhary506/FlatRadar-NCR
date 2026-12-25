@@ -35,7 +35,7 @@ export default function Site({
   id,
   data,
   query,
-  demo,
+  directory,
   logs,
 }: {
   today: string;
@@ -43,7 +43,7 @@ export default function Site({
   id: string;
   data: Flat[];
   query: string;
-  demo: boolean;
+  directory: boolean;
   logs: {
     source: string;
     at: string;
@@ -59,7 +59,7 @@ export default function Site({
       saved: [],
       compare: [],
     });
-  const key = "radar-" + demo;
+  const key = "rental-selection-v2-" + directory;
   useEffect(() => {
     const timer = setTimeout(() => {
       try {
@@ -87,7 +87,11 @@ export default function Site({
       update(k, l.includes(id) ? l.filter((x) => x !== id) : [...l, id]);
     },
   };
-  const q = useMemo(() => new URLSearchParams(query), [query]),
+  const q = useMemo(() => {
+      const u = new URLSearchParams(query);
+      u.delete("demo");
+      return u;
+    }, [query]),
     local = places.find((x) => clean(x) === clean(id)) || id;
   const selected =
     route === "saved" || route === "compare" ? lists[route] : undefined;
@@ -112,7 +116,7 @@ export default function Site({
     sources = Array.from(new Set(data.map((p) => p.source))),
     last = logs.find((l) => l.ok);
   const pins = useMemo(() => {
-    if (route !== "map" || !demo || q.get("demo") === "1") return undefined;
+    if (route !== "map" || !directory) return undefined;
     const b = q.get("bounds")?.split(",").map(Number);
     return listings(today).flatMap((ad) => {
       const point = areas[ad.locality];
@@ -122,7 +126,7 @@ export default function Site({
         return [];
       return [{ ...ad, coords: [lng, lat] as [number, number] }];
     });
-  }, [q, route, demo, today]);
+  }, [q, route, directory, today]);
   const toolbar = <SearchBar q={q} path={"/" + route} sources={sources} />;
   const cards = (items: Flat[]) => (
     <div className="cards">
@@ -148,7 +152,9 @@ export default function Site({
         <nav>
           <Link href="/" className="brand">
             <Radar />
-            <span>1 bhk flat for <b>Ankit bhai</b></span>
+            <span>
+              1 bhk flat for <b>Ankit bhai</b>
+            </span>
           </Link>
           <div className={menu ? "links show" : "links"}>
             {links.map(([k, l, I]) => (
@@ -163,11 +169,9 @@ export default function Site({
               </Link>
             ))}
           </div>
-          {demo && (
-            <Link className="demo" href="/sources">
-              Demo tools
-            </Link>
-          )}
+          <Link className="allAds" href="/rentals">
+            Rentals
+          </Link>
           <button
             className="hamb"
             onClick={() => open(!menu)}
@@ -181,7 +185,7 @@ export default function Site({
         <Home
           today={today}
           data={data}
-          demo={demo}
+
           last={last?.at}
           cards={cards(data.slice(0, 3))}
           geo={<Geo data={data} />}
@@ -206,7 +210,6 @@ export default function Site({
                   {c}
                 </Link>
               ))}
-              <Link href="/map?demo=1">Demo map</Link>
             </div>
             <small>
               Approximate localities · Tap a count for ad links. Confirm
@@ -217,23 +220,12 @@ export default function Site({
         </div>
       ) : explore || map ? (
         <>
-          {demo && (
-            <div className="adStrip">
-              <Link href="/rentals">View rental ad map ↗</Link> ·{" "}
-              {map ? "Map" : "Explorer"} uses demo data
-            </div>
-          )}
           {toolbar}
           <div className={map ? "full" : "split"}>
             <div className="list">
               <div className="row">
                 <h2>{results.length} apartments</h2>
-                <a
-                  href={
-                    (map ? "/explore?" : demo ? "/map?demo=1&" : "/map?") +
-                    query
-                  }
-                >
+                <a href={(map ? "/explore?" : "/map?") + query}>
                   {map ? "List view" : "Map view"}
                 </a>
               </div>
@@ -330,7 +322,6 @@ export default function Site({
                         <th>Apartment</th>
                         {results.map((f) => (
                           <td key={f.id}>
-                            {f.demo ? "Demo Listing · " : ""}
                             <Link href={"/property/" + f.id}>{f.title} →</Link>
                             <Originals p={f} />
                             <button
@@ -373,12 +364,6 @@ export default function Site({
           )}
           {route === "insights" && (
             <>
-              {demo && (
-                <div className="adStrip">
-                  <Link href="/rentals">View rental ad map ↗</Link> · Insights{" "}
-                  uses demo data
-                </div>
-              )}
               {toolbar}
               <Charts data={results} />
             </>
@@ -386,11 +371,11 @@ export default function Site({
           {route === "sources" && (
             <>
               <section>
-                {demo
-                  ? "Demo mode · Sample images, locations and prices are illustrative."
-                  : "Only authorized imports are shown."}{" "}
-                <Link href="/rentals">Recent external ads ↗</Link> · Feed
-                refresh target 06:00 IST. Last success {last?.at || "none"}.
+                {directory
+                  ? "Recent source-linked Housing.com ads. Dates reflect the source, and availability is unverified."
+                  : "Authorized feed records."}{" "}
+                <Link href="/rentals">Recent external ads ↗</Link>{" "}
+                {!directory && <>· Last feed refresh {last?.at || "none"}.</>}
               </section>
               {[
                 "Magicbricks",
@@ -399,9 +384,7 @@ export default function Site({
                 "NoBroker",
                 "Square Yards",
               ].map((s) => (
-                <section key={s}>
-                  {s} · Disabled pending authorized feed and display rights
-                </section>
+                <section key={s}>{s} · Automatic feed disabled</section>
               ))}
               {logs.map((l, i) => (
                 <section key={i}>
@@ -413,9 +396,9 @@ export default function Site({
           )}
           {route === "about" && (
             <section>
-              1 bhk flat for Ankit bhai · Find Your Next Home. Explore fully furnished
-              one-bedroom flats for rent across Noida and Greater Noida. We do
-              not handle payments or bookings.
+              1 bhk flat for Ankit bhai · Find Your Next Home. Explore fully
+              furnished one-bedroom flats for rent across Noida and Greater
+              Noida. We do not handle payments or bookings.
             </section>
           )}
           {route === "privacy" && (
@@ -433,7 +416,8 @@ export default function Site({
             <section>
               Asking rents and availability may change. Confirm charges and
               location with the original provider. Area markers and building
-              heights may be approximate. Demo listings cannot be rented.
+              heights may be approximate. Check the source ad before arranging a
+              visit.
             </section>
           )}
         </main>

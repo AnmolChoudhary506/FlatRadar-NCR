@@ -1,5 +1,5 @@
 import { it, expect, vi } from "vitest";
-import { demo } from "../lib/demo";
+import { demo } from "./fixtures";
 import { search, median, listing } from "../lib/model";
 import { decode } from "../scripts/sources/import";
 import { score } from "../lib/deduplication/match";

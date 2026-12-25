@@ -7,7 +7,7 @@ test("routes and admin lock", async ({ request }) => {
     "/saved",
     "/compare",
     "/insights",
-    "/property/demo-0",
+
     "/locality/sector-137",
     "/about",
     "/privacy",
@@ -17,6 +17,17 @@ test("routes and admin lock", async ({ request }) => {
     "/api/properties",
   ])
     expect((await request.get(path)).status(), path).toBe(200);
+  const legacy = await request.get("/property/demo-0", { maxRedirects: 0 });
+  expect(legacy.status()).toBe(308);
+  expect(legacy.headers().location).toMatch(/\/rentals$/);
+  const payload = await (await request.get("/api/properties")).json();
+  expect(
+    payload.properties.every(
+      (p: { url: string; id: string }) =>
+        p.id.startsWith("housing-") &&
+        p.url.startsWith("https://housing.com/rent/"),
+    ),
+  ).toBe(true);
   expect((await request.post("/api/admin")).status()).toBe(403);
   expect((await request.get("/api/properties?bounds=bad")).status()).toBe(400);
 });
@@ -26,15 +37,17 @@ test("home and search", async ({ page }) => {
   await page.getByLabel("Location", { exact: true }).fill("Sector 137");
   await page.getByLabel("Budget").selectOption("20000");
   await page.getByRole("button", { name: "Explore Properties" }).click();
-  await expect(page.locator("article")).toHaveCount(2);
+  await expect(page.locator("article").first()).toContainText("Sector 137");
   await page.getByRole("button", { name: "Filters", exact: true }).click();
   await page.getByLabel("Max rent ₹").fill("19000");
-  await page.getByLabel("Bed", { exact: true }).check();
+  await page.getByLabel("Parking", { exact: true }).check();
   await page.getByText("Apply filters").click();
-  await expect(page.locator("article")).toHaveCount(1);
+  await expect(page).toHaveURL(/amenity=Parking/);
 });
 test("saved and comparison", async ({ page }) => {
-  await page.goto("/property/demo-0");
+  await page.goto("/explore");
+  await page.getByText("View details →").first().click();
+  const title = await page.locator("article h3").first().innerText();
   await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {});
   await page.getByRole("button", { name: "Save", exact: true }).first().click();
   await page
@@ -45,7 +58,7 @@ test("saved and comparison", async ({ page }) => {
   await page.reload();
   await expect(page.locator("article")).toHaveCount(1);
   await page.goto("/compare");
-  await expect(page.locator("table")).toContainText("Palm Residences");
+  await expect(page.locator("table")).toContainText(title);
 });
 test("map markers, popup, area", async ({ page }) => {
   page.on("pageerror", (e) => console.log(e.message));
@@ -55,7 +68,7 @@ test("map markers, popup, area", async ({ page }) => {
   await page.getByText("2D", { exact: true }).click();
   await expect(page.getByText("3D", { exact: true })).toBeVisible();
   await page.locator(".marker").first().click();
-  await expect(page.locator(".popupList")).toContainText("Demo Listing");
+  await expect(page.locator(".popupList")).toContainText("Housing.com");
   await page.getByText("Search this area").click();
   await expect(page).toHaveURL(/bounds=/);
 });
@@ -63,7 +76,11 @@ test("pagination, sorting and empty results", async ({ page }) => {
   await page.goto("/explore?page=2");
   await expect(page.locator("article")).toHaveCount(6);
   await page.getByLabel("Sort", { exact: true }).selectOption("Rent ↑");
-  await expect(page.locator("article").first()).toContainText("14,000");
+  await expect(page).toHaveURL(/sort=/);
+  const prices = (await page.locator("article strong").allTextContents()).map(
+    (t) => Number(t.replace(/\D/g, "")),
+  );
+  expect(prices).toEqual([...prices].sort((a, b) => a - b));
   await page.goto("/explore?max=10");
   await expect(page.getByText(/No apartments/)).toBeVisible();
 });
@@ -252,3 +269,33 @@ test("rental costs expand in place on mobile", async ({ page }) => {
   await card.locator("summary").click();
   await expect(card.getByText("Security deposit")).not.toBeVisible();
 });
+
+for (const path of ["/map", "/rentals"])
+  test("satellite imagery loads on " + path, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator("body")).not.toContainText(/demo/i);
+    if (path === "/map")
+      await expect(page.locator('.mapbox[data-rendered="yes"]')).toBeVisible({
+        timeout: 20000,
+      });
+    else
+      await expect(page.locator(".leaflet-tile-loaded").first()).toBeVisible();
+    const tile = page.waitForResponse(
+      (r) =>
+        r.url().includes("tiles.maps.eox.at") &&
+        r.ok() &&
+        r.headers()["content-type"].includes("image/jpeg"),
+      { timeout: 20000 },
+    );
+    const button = page.getByRole("button", { name: "Satellite", exact: true });
+    await button.click();
+    await tile;
+    await expect(page.locator(".satCredit")).toBeVisible();
+    await page.waitForTimeout(1800);
+    await page
+      .locator(".mapbox")
+      .first()
+      .screenshot({ path: "test-results/sat" + path.slice(1) + ".png" });
+    await button.click();
+    await expect(page.locator(".satCredit")).toHaveCount(0);
+  });

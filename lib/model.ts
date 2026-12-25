@@ -98,7 +98,7 @@ export const listing = z
       ),
   );
 export type Flat = z.infer<typeof listing> & {
-  demo?: boolean;
+  sourceDate?: string;
   offers?: Flat[];
   status?: string;
 };
@@ -119,10 +119,10 @@ export const costs = (p: Flat) => [
 export const total = (p: Flat) =>
   costs(p).reduce<number>((a, n) => a + (n ?? 0), 0);
 export const sorts = [
-  "Recently checked",
+  "Recently updated",
   "Rent ↑",
   "Rent ↓",
-  "Recently added",
+  "Newest first",
   "Largest area",
   "Nearest metro",
 ];

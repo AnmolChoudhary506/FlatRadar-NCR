@@ -1,5 +1,5 @@
 import postgres from "postgres";
-import { demo } from "../demo";
+import { catalogue } from "../catalogue";
 import type { Flat } from "../model";
 export const live = process.env.DATA_MODE === "production";
 let pool: ReturnType<typeof postgres>;
@@ -15,8 +15,9 @@ export function db() {
   }));
 }
 export async function read(bounds?: number[]) {
-  if (!live) return { data: demo(), demo: true, logs: [] };
-  if (!process.env.DATABASE_URL) return { data: [], demo: false, logs: [] };
+  if (!live) return { data: catalogue(), directory: true, logs: [] };
+  if (!process.env.DATABASE_URL)
+    return { data: [], directory: false, logs: [] };
   const sql = db();
   const rows =
     await sql`select p.data - 'unit' as flat, (select jsonb_agg(s.data - 'unit') from property_sources s where s.property=p.id and (s.source<>p.data->>'source' or s.external_id<>p.data->>'sourceId')) offers,(select jsonb_agg(jsonb_build_array(h.at,h.rent) order by h.at) from price_history h where h.property=p.id) history from properties p where not hidden and status='Active' ${bounds ? sql`and point && st_makeenvelope(${bounds[0]},${bounds[1]},${bounds[2]},${bounds[3]},4326)` : sql``} order by data->>'checked' desc`;
@@ -31,7 +32,7 @@ export async function read(bounds?: number[]) {
           history: r.history || [],
         }) as Flat,
     ),
-    demo: false,
+    directory: false,
     logs: logs.map((r) => ({
       source: String(r.source),
       at: String(r.at),
