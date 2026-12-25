@@ -1,4 +1,16 @@
-1. Windows, Node 24, npm 11 and local main initialized. Plan 2–5 browsing and map, 6–9 persistence and sync, 10 analytics and administration, 11–12 checks and release.2�3. Search, cards and demo provider created.
-4�5. MapLibre controls, details, local comparison and wishlist implemented. Browser verification pending.
-6�9. SQL migration, server provider, JSON/CSV ingest, scored matches and workflow written. No authorized feeds connected.
-10. Analytics and admin controls added. 11. Seven unit tests passed.
+# FlatRadar NCR delivery report · 25 December 2026
+
+[Local website](http://127.0.0.1:3000) · [Private repository](https://github.com/AnmolChoudhary506/FlatRadar-NCR) · [Supabase](https://supabase.com/dashboard/project/cpszvusoodkrtsjhuraz)
+
+## Implementation
+1. Initialized main and installed dependencies under Node 24 on Windows.
+2–5. Built dark responsive homepage, URL filters, sorted and paginated explorer, MapLibre map, details, move-in totals, local saved homes and comparison. Demo has 16 synthetic homes, generated images and illustrative area markers.
+6–9. Added server APIs, SQL, authorized JSON/CSV import, duplicate scoring, price history and GitHub Actions. Mumbai free project created via a new free personal organization. SQL Editor applied migration. Verified 11 RLS-protected tables, five disabled sources and a successful PostGIS intersection. Project credentials generated inside Supabase were not exported. The Next app and Actions have no database connection yet.
+10. Added Recharts dashboard and secret-protected admin interface. Admin disabled without server configuration.
+11. Lint, TypeScript, seven Vitest tests and six Chrome Playwright tests passed locally. Browser coverage includes route responses, denied admin API, filters, pagination, empty results, sorting, saved state, comparison, map canvas and toggle, grouped popup, bounds search and mobile navigation. Fixed initial marker sizing and click propagation failures. No production feed, authenticated admin, database round-trip through the app, exact source redirect, actual extrusion height, or hosted end-to-end test was run.
+12. Production build passed. Pushed main to private GitHub. Vercel recognized Next.js and the private repo. Hobby deployment stopped at mandatory identity verification. No public URL confirmed. Complete the email check in Chrome, then verify Deploy and the assigned domain.
+
+## Data and limitations
+Zero real listings or connected listing platforms. See docs/sources.md. Daily workflow is defined for 06:00 IST and manual dispatch. No live sync has run. Configure secrets per README. Do not enable production until operator access, feed rights, geographic quality and cost limits have been verified.
+
+The MVP uses custom Tailwind controls instead of shadcn components. Listings and map groups are filtered in memory for the UI. API bounds use PostGIS. A regional bounding box and names do not establish municipal boundaries. Metro labels depend on available tile attributes. Card hover and selected building styling need further browser coverage. Comparison highlights minimum rent only. SQL lookup tables for societies, amenities and localities are reserved for deeper normalization. Large imports, overlapping source availability, multi-source status ageing, persistence of manual edits on refresh and rate limiting across server instances require further work. Admin uses a shared server secret, not per-person accounts. Exact source rights, live analytics and automated deployments are unverified.

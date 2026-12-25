@@ -13,13 +13,28 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Check for authorized feed configuration
+        id: config
+        env:
+          DB: ${{ secrets.DATABASE_URL }}
+          FEEDS: ${{ secrets.FEEDS_JSON }}
+        run: |
+          if [ -n "$DB" ] && [ -n "$FEEDS" ] && [ "$FEEDS" != "[]" ]; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          else
+            echo '::notice::No authorized feed configuration. Sync skipped.'
+          fi
+      - if: steps.config.outputs.ready == 'true'
+        uses: actions/checkout@v4
+      - if: steps.config.outputs.ready == 'true'
+        uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
-      - run: npm run sync
+      - if: steps.config.outputs.ready == 'true'
+        run: npm ci
+      - if: steps.config.outputs.ready == 'true'
+        run: npm run sync
         env:
           DATA_MODE: production
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
