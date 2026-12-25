@@ -98,9 +98,11 @@ test("recent ads stay separate and can be filtered by city", async ({
         /^https:\/\/housing\.com\/rent\/\d+-/,
       );
       await expect(rows.first()).toHaveAttribute("rel", "noopener noreferrer");
-      expect(await rows.locator("small:first-child").allTextContents()).toEqual(
-        Array(await rows.count()).fill(city),
-      );
+      expect(
+        await page
+          .locator(".rentalCard > div > small:first-child")
+          .allTextContents(),
+      ).toEqual(Array(await rows.count()).fill(city));
     } else await expect(page.getByText(/No recent ads/)).toBeVisible();
   }
 });
@@ -182,12 +184,14 @@ test("area counts open the exact matching city and sector", async ({
   await expect(page).toHaveURL(/area=.*#results/);
   const rows = page.locator(".rentalLink");
   await expect(rows).toHaveCount(count);
-  expect(await rows.locator("h3").allTextContents()).toEqual(
+  expect(await page.locator(".rentalCard h3").allTextContents()).toEqual(
     Array(count).fill(name),
   );
-  expect(await rows.locator("small:first-child").allTextContents()).toEqual(
-    Array(count).fill(city),
-  );
+  expect(
+    await page
+      .locator(".rentalCard > div > small:first-child")
+      .allTextContents(),
+  ).toEqual(Array(count).fill(city));
 });
 
 import { readFileSync } from "node:fs";
@@ -215,7 +219,7 @@ test("monthly asking rent matches the exact ad without opening it", async ({
     const cards = await page.locator(".rentalLink").evaluateAll((nodes) =>
       nodes.map((n) => ({
         url: n.getAttribute("href")!,
-        price: n.querySelector(".adPrice")?.textContent,
+        price: n.closest(".rentalCard")?.querySelector(".adPrice")?.textContent,
       })),
     );
     if (path === "/rentals") expect(cards.length).toBe(expected.size);
@@ -231,4 +235,20 @@ test("monthly asking rent matches the exact ad without opening it", async ({
       );
     }
   }
+});
+
+test("rental costs expand in place on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/rentals");
+  const card = page.locator(".rentalCard").first();
+  if (!(await card.count())) return;
+  await card.locator("summary").click();
+  await expect(card.locator("details")).toContainText("Move-in estimate");
+  await expect(card.getByText("Security deposit")).toBeVisible();
+  await expect(page).toHaveURL(/rentals$/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    390,
+  );
+  await card.locator("summary").click();
+  await expect(card.getByText("Security deposit")).not.toBeVisible();
 });

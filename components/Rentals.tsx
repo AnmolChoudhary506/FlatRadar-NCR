@@ -1,3 +1,4 @@
+import RentalCosts from "./property/RentalCosts";
 import Street from "./map/Street";
 import Link from "next/link";
 import { ArrowUpRight, MapPin, ArrowRight } from "lucide-react";
@@ -152,19 +153,16 @@ export default function Rentals({
       )}
       <div className={preview ? "rentalPreview" : "cards"}>
         {groups.map((r) => (
-          <a
-            key={r.id}
-            className="rentalLink"
-            href={r.url}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <article key={r.id} className="rentalCard">
             <div>
               <small>
                 <MapPin size={14} />
                 {r.city}
               </small>
               <h3>{r.locality}</h3>
+              {r.info?.society && (
+                <div className="adSociety">{r.info.society}</div>
+              )}
               <div className="adPrice">
                 {r.monthlyRent != null ? (
                   <>
@@ -174,7 +172,23 @@ export default function Rentals({
                   "Rent not listed"
                 )}
               </div>
-              <small>1 BHK · Fully furnished</small>
+              <small>
+                1 BHK · Fully furnished{" "}
+                {r.info?.builtUp && " · " + r.info.builtUp + " ft²"}
+              </small>
+              <div className="feePreview">
+                <div>
+                  Deposit<b>{money(r.info?.deposit)}</b>
+                </div>
+                <div>
+                  Brokerage
+                  <b>
+                    {money(r.info?.brokerage)}
+                    {r.info?.negotiable ? " (neg.)" : ""}
+                  </b>
+                </div>
+              </div>
+              <RentalCosts ad={r} />
               <small>
                 Source updated{" "}
                 {new Date(r.updated).toLocaleDateString("en-GB", {
@@ -184,11 +198,16 @@ export default function Rentals({
                   year: "numeric",
                 })}
               </small>
-              <span>
+              <a
+                href={r.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rentalLink"
+              >
                 Housing.com · #{r.id} <ArrowUpRight />
-              </span>
+              </a>
             </div>
-          </a>
+          </article>
         ))}
       </div>
       {!groups.length && (

@@ -22,3 +22,4 @@ Reproduced the production vector worker failure in Chrome. The build now serves 
 Renamed the website to 1 bhk flat for Ankit bhai. Local production build, lint, TypeScript, 8 unit tests and 10 browser tests passed.
 Added Browse flats by area on home and rentals with counts from unexpired external ads and exact city/locality filters. Local lint, types, build, eight unit tests and eleven browser tests passed.
 Monthly asking rent added to all 73 external ads using the indexed rent field for each exact source URL. Cards, previews and map popups display INR per month. Future missing prices will be marked unavailable. Daily search updated. Local build, lint, TypeScript, eight unit tests and twelve Chrome tests passed.
+Added cost and property detail panels for 73 rental ads, including 23 listed maintenance amounts. Missing fees yield partial estimates. Daily search updated. Local production build, type check, lint, nine Vitest and thirteen Chrome tests passed.

@@ -43,12 +43,12 @@ it("respects denied access", async () => {
   vi.unstubAllGlobals();
 });
 
-import { listings, rentalSchema } from "../lib/rentals";
+import { listings, rentalSchema, estimate } from "../lib/rentals";
 import records from "../lib/rentals.json";
 it("accepts only direct housing rental links and hides stale ads", () => {
   for (const r of records) expect(rentalSchema.safeParse(r).success).toBe(true);
   expect(
-    rentalSchema.safeParse({ ...records[0], url: "https://housing.com/" })
+    rentalSchema.safeParse({ ...rentalSchema.parse(records[0]), url: "https://housing.com/" })
       .success,
   ).toBe(false);
   expect(listings("2099-01-01")).toEqual([]);
@@ -56,4 +56,23 @@ it("accepts only direct housing rental links and hides stale ads", () => {
   expect(
     new Set(records.map((x) => x.url.split("/").pop()?.split("-")[0])).size,
   ).toBe(records.length);
+});
+
+it("distinguishes an unlisted fee from zero and includes deposit only once", () => {
+  const base = {
+    ...rentalSchema.parse(records[0]),
+    monthlyRent: 15000,
+    info: { deposit: 30000, brokerage: 0 },
+  };
+  expect(estimate(base)).toEqual({ amount: 45000, partial: true });
+  expect(
+    estimate({ ...base, info: { ...base.info, maintenance: 1500 } }),
+  ).toEqual({ amount: 46500, partial: false });
+  expect(estimate({ ...base, monthlyRent: null, info: null })).toEqual({
+    amount: null,
+    partial: true,
+  });
+  expect(
+    rentalSchema.safeParse({ ...base, info: { maintenance: -1 } }).success,
+  ).toBe(false);
 });

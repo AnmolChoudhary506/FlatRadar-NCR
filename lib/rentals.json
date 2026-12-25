@@ -4,510 +4,1601 @@
     "city": "Noida",
     "locality": "Sector 62",
     "updated": "2026-12-24",
-    "monthlyRent": 9000
+    "monthlyRent": 9000,
+    "info": {
+      "society": "Indian Oil Apartments",
+      "deposit": 9000,
+      "brokerage": 0,
+      "negotiable": false,
+      "builtUp": 650,
+      "carpet": 600,
+      "floor": "5 of 15 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "1 Covered and 1 Open Parking",
+      "availability": "Available now",
+      "metro": "Sector 62 Noida Metro Station",
+      "facing": "West",
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "url": "https://housing.com/rent/14404430-510-sqft-1-bhk-apartment-on-rent-in-sector-168-noida-v3",
     "city": "Noida",
     "locality": "Sector 168",
     "updated": "2026-12-23",
-    "monthlyRent": 21000
+    "monthlyRent": 21000,
+    "info": {
+      "society": "Urbtech Xaviers",
+      "deposit": 21000,
+      "brokerage": 10500,
+      "negotiable": false,
+      "maintenance": 1500,
+      "builtUp": 510,
+      "carpet": 500,
+      "floor": "17 of 22 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "availability": "Available now",
+      "metro": "Noida Sector 142 Metro Station",
+      "metroKm": 6.8
+    }
   },
   {
     "url": "https://housing.com/rent/21655574-420-sqft-1-bhk-apartment-on-rent-in-sector-104-noida",
     "city": "Noida",
     "locality": "Sector 104",
     "updated": "2026-12-23",
-    "monthlyRent": 12000
+    "monthlyRent": 12000,
+    "info": {
+      "society": "ATS One Hamlet",
+      "deposit": 12000,
+      "brokerage": 0,
+      "negotiable": false,
+      "builtUp": 420,
+      "carpet": 151,
+      "floor": "6 of 18 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "1 Covered and 1 Open Parking",
+      "availability": "Available now",
+      "facing": "South",
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Sector 72",
     "city": "Noida",
     "url": "https://housing.com/rent/19983946-650-sqft-1-bhk-apartment-on-rent-in-sector-72-noida",
     "updated": "2026-12-23",
-    "monthlyRent": 14500
+    "monthlyRent": 14500,
+    "info": {
+      "society": "Capital Metro Height",
+      "deposit": 14500,
+      "brokerage": 0,
+      "negotiable": false,
+      "builtUp": 650,
+      "bathrooms": 1,
+      "parking": "No Parking",
+      "availability": "Available now",
+      "metro": "Noida Sector 51 Metro Station",
+      "metroKm": 1.2,
+      "gas": "No",
+      "gated": "No"
+    }
   },
   {
     "locality": "Sector 62",
     "city": "Noida",
     "url": "https://housing.com/rent/21641043-850-sqft-1-bhk-apartment-on-rent-in-sector-62-noida",
     "updated": "2026-12-23",
-    "monthlyRent": 10000
+    "monthlyRent": 10000,
+    "info": {
+      "society": "Akansha Apartment",
+      "deposit": 10000,
+      "brokerage": 0,
+      "negotiable": false,
+      "builtUp": 850,
+      "floor": "3 of 21 floors",
+      "bathrooms": 1,
+      "parking": "1 Covered and 1 Open Parking",
+      "availability": "Available now",
+      "metro": "Sector 62 Noida Metro Station",
+      "metroKm": 1.6,
+      "facing": "North-East"
+    }
   },
   {
     "locality": "Sector 62",
     "city": "Noida",
     "url": "https://housing.com/rent/21695577-750-sqft-1-bhk-apartment-on-rent-in-sector-62-noida",
     "updated": "2026-12-23",
-    "monthlyRent": 10000
+    "monthlyRent": 10000,
+    "info": {
+      "society": "Vinayak Apartment Sector 62",
+      "deposit": 10000,
+      "brokerage": 0,
+      "negotiable": false,
+      "builtUp": 750,
+      "carpet": 550,
+      "floor": "3 of 15 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "1 Covered and 1 Open Parking",
+      "availability": "Available now",
+      "facing": "East",
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "url": "https://housing.com/rent/20217490-480-sqft-1-bhk-apartment-on-rent-in-sector-168-noida-v2",
     "city": "Noida",
     "locality": "Sector 168",
     "updated": "2026-12-21",
-    "monthlyRent": 22000
+    "monthlyRent": 22000,
+    "info": {
+      "society": "Urbtech Xaviers",
+      "deposit": 22000,
+      "brokerage": 11000,
+      "negotiable": false,
+      "maintenance": 1500,
+      "builtUp": 480,
+      "carpet": 470,
+      "floor": "12 of 20 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "availability": "Available now",
+      "metro": "Noida Sector 142 Metro Station",
+      "metroKm": 6.8
+    }
   },
   {
     "url": "https://housing.com/rent/21453910-950-sqft-1-bhk-apartment-on-rent-in-noida-extension-greater-noida",
     "city": "Greater Noida",
     "locality": "Bhangel",
     "updated": "2026-12-21",
-    "monthlyRent": 11000
+    "monthlyRent": 11000,
+    "info": {
+      "society": "Ajnara Homes",
+      "deposit": 11000,
+      "brokerage": 0,
+      "negotiable": false,
+      "builtUp": 950,
+      "carpet": 850,
+      "floor": "15 of 21 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "availability": "Available now",
+      "metro": "Sector 62 Noida Metro Station",
+      "metroKm": 12.3,
+      "facing": "West"
+    }
   },
   {
     "url": "https://housing.com/rent/21711033-650-sqft-1-bhk-apartment-on-rent-in-sector-62-noida",
     "city": "Noida",
     "locality": "Sector 62",
     "updated": "2026-12-21",
-    "monthlyRent": 12000
+    "monthlyRent": 12000,
+    "info": {
+      "society": "Swagatam Apartments",
+      "deposit": 24000,
+      "brokerage": 0,
+      "negotiable": false,
+      "builtUp": 650,
+      "carpet": 444,
+      "floor": "3 of 16 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "1 Covered and 1 Open Parking",
+      "availability": "Available now",
+      "metro": "Sector 62 Noida Metro Station",
+      "facing": "East",
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Sector 143",
     "city": "Noida",
     "url": "https://housing.com/rent/19475494-500-sqft-1-bhk-apartment-on-rent-in-sector-143-noida-v3",
     "updated": "2026-12-21",
-    "monthlyRent": 23100
+    "monthlyRent": 23100,
+    "info": {
+      "society": "Logix Blossom Zest",
+      "deposit": 22500,
+      "brokerage": 11250,
+      "negotiable": false,
+      "builtUp": 500,
+      "carpet": 495,
+      "floor": "11 of 18 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "1 Covered and 1 Open Parking",
+      "availability": "Available now",
+      "metro": "Noida Sector 143 Metro Station",
+      "metroKm": 1.3,
+      "facing": "North-West",
+      "gas": "No",
+      "gated": "Yes"
+    }
   },
   {
     "url": "https://housing.com/rent/21704583-391-sqft-1-bhk-apartment-on-rent-in-noida-extension-greater-noida",
     "city": "Greater Noida",
     "locality": "Knowledge Park V",
     "updated": "2026-12-20",
-    "monthlyRent": 9000
+    "monthlyRent": 9000,
+    "info": {
+      "society": "Imperia H2O",
+      "deposit": 9000,
+      "brokerage": 9000,
+      "negotiable": true,
+      "maintenance": 2000,
+      "builtUp": 391,
+      "carpet": 350,
+      "floor": "7 of 10 floors",
+      "bathrooms": 1,
+      "balconies": 2,
+      "parking": "1 Covered Parking",
+      "availability": "Available now",
+      "facing": "North",
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Sector 137",
     "city": "Noida",
     "url": "https://housing.com/rent/10693650-495-sqft-1-bhk-apartment-on-rent-in-sector-137-noida-v2",
     "updated": "2026-12-20",
-    "monthlyRent": 21000
+    "monthlyRent": 21000,
+    "info": {
+      "deposit": 21000,
+      "brokerage": 8500,
+      "negotiable": false,
+      "maintenance": 2000,
+      "builtUp": 495,
+      "carpet": 450,
+      "floor": "21 of 28 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "1 Covered Parking",
+      "availability": "Available now",
+      "metro": "Noida Sector 142 Metro Station",
+      "metroKm": 2.9,
+      "facing": "West",
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "url": "https://housing.com/rent/21696560-495-sqft-1-bhk-apartment-on-rent-in-sector-137-noida",
     "city": "Noida",
     "locality": "Sector 137",
     "updated": "2026-12-19",
-    "monthlyRent": 21000
+    "monthlyRent": 21000,
+    "info": {
+      "society": "Paras Tierea",
+      "deposit": 21000,
+      "brokerage": 0,
+      "negotiable": false,
+      "maintenance": 2000,
+      "builtUp": 495,
+      "carpet": 450,
+      "floor": "20 of 28 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "No Parking",
+      "availability": "Dec, 2026",
+      "metro": "Noida Sector 142 Metro Station",
+      "metroKm": 2.9,
+      "facing": "West",
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "url": "https://housing.com/rent/21699860-424-sqft-1-bhk-apartment-on-rent-in-sector-137-noida",
     "city": "Noida",
     "locality": "Sector 137",
     "updated": "2026-12-19",
-    "monthlyRent": 20000
+    "monthlyRent": 20000,
+    "info": {
+      "society": "Supertech Ecociti",
+      "deposit": 20000,
+      "brokerage": 10000,
+      "negotiable": false,
+      "builtUp": 424,
+      "carpet": 409,
+      "floor": "8 of 20 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "1 Covered and 1 Open Parking",
+      "availability": "Available now",
+      "metro": "Noida Sector 137 Metro Station",
+      "metroKm": 1.3,
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Sector 75",
     "city": "Noida",
     "url": "https://housing.com/rent/21690251-615-sqft-1-bhk-apartment-on-rent-in-sector-75-noida",
     "updated": "2026-12-18",
-    "monthlyRent": 28500
+    "monthlyRent": 28500,
+    "info": {
+      "society": "Maxblis Grand Wellington",
+      "deposit": 28500,
+      "brokerage": 28500,
+      "negotiable": true,
+      "maintenance": 2047,
+      "builtUp": 615,
+      "carpet": 374,
+      "floor": "4 of 15 floors",
+      "bathrooms": 1,
+      "balconies": 2,
+      "parking": "1 Covered and 1 Open Parking",
+      "availability": "Available now",
+      "metro": "Noida Sector 50 Metro Station",
+      "metroKm": 0.4,
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "url": "https://housing.com/rent/21331967-408-sqft-1-bhk-apartment-on-rent-in-sector-168-noida",
     "city": "Noida",
     "locality": "Sector 168",
     "updated": "2026-12-17",
-    "monthlyRent": 19500
+    "monthlyRent": 19500,
+    "info": {
+      "society": "Urbtech Xaviers",
+      "deposit": 19800,
+      "brokerage": 19800,
+      "negotiable": true,
+      "maintenance": 1200,
+      "builtUp": 408,
+      "carpet": 380,
+      "floor": "11 of 21 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "availability": "Available now",
+      "metro": "Noida Sector 142 Metro Station",
+      "metroKm": 6.8
+    }
   },
   {
     "url": "https://housing.com/rent/21689448-1000-sqft-1-bhk-apartment-on-rent-in-noida-extension-greater-noida",
     "city": "Greater Noida",
     "locality": "Panchsheel Green",
     "updated": "2026-12-17",
-    "monthlyRent": 15000
+    "monthlyRent": 15000,
+    "info": {
+      "society": "Ajnara Le Garden Phase 2 Tower H I J O And Q",
+      "deposit": 15000,
+      "brokerage": 0,
+      "negotiable": false,
+      "builtUp": 1000,
+      "floor": "11 of 24 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "1 Covered and 1 Open Parking",
+      "availability": "Dec, 2026",
+      "facing": "North-East",
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Sector 75",
     "city": "Noida",
     "url": "https://housing.com/rent/21682751-550-sqft-1-bhk-apartment-on-rent-in-sector-75-noida",
     "updated": "2026-12-17",
-    "monthlyRent": 29000
+    "monthlyRent": 29000,
+    "info": {
+      "society": "Maxblis Grand Wellington",
+      "deposit": 29000,
+      "brokerage": 29000,
+      "negotiable": true,
+      "maintenance": 2047,
+      "builtUp": 550,
+      "carpet": 374,
+      "floor": "8 of 17 floors",
+      "bathrooms": 1,
+      "balconies": 2,
+      "parking": "1 Covered and 1 Open Parking",
+      "availability": "Available now",
+      "metro": "Noida Sector 50 Metro Station",
+      "metroKm": 0.4,
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Sector 73",
     "city": "Noida",
     "url": "https://housing.com/rent/21688271-650-sqft-1-bhk-apartment-on-rent-in-sector-73-noida",
     "updated": "2026-12-17",
-    "monthlyRent": 20000
+    "monthlyRent": 20000,
+    "info": {
+      "deposit": 20000,
+      "brokerage": 10000,
+      "negotiable": false,
+      "builtUp": 650,
+      "metro": "Noida Sector 50 Metro Station",
+      "metroKm": 2
+    }
   },
   {
     "url": "https://housing.com/rent/20517784-530-sqft-1-bhk-apartment-on-rent-in-sector-168-noida-v2",
     "city": "Noida",
     "locality": "Sector 168",
     "updated": "2026-12-16",
-    "monthlyRent": 30000
+    "monthlyRent": 30000,
+    "info": {
+      "society": "Nimbus The Arista Luxe",
+      "deposit": 30000,
+      "brokerage": 15000,
+      "negotiable": false,
+      "builtUp": 530,
+      "carpet": 520,
+      "floor": "10 of 22 floors",
+      "bathrooms": 1,
+      "balconies": 2,
+      "parking": "1 Covered Parking",
+      "availability": "Available now",
+      "facing": "North-East",
+      "gas": "No",
+      "gated": "Yes"
+    }
   },
   {
     "url": "https://housing.com/rent/21520193-650-sqft-1-bhk-apartment-on-rent-in-noida-extension-greater-noida",
     "city": "Greater Noida",
     "locality": "Sector 1, Greater Noida West",
     "updated": "2026-12-16",
-    "monthlyRent": 12000
+    "monthlyRent": 12000,
+    "info": {
+      "society": "Krishna County",
+      "deposit": 12000,
+      "brokerage": 12000,
+      "negotiable": true,
+      "maintenance": 1200,
+      "builtUp": 650,
+      "carpet": 500,
+      "metro": "Noida Sector 81 Metro Station",
+      "metroKm": 8.3
+    }
   },
   {
     "url": "https://housing.com/rent/21677175-550-sqft-1-bhk-apartment-on-rent-in-noida-extension-noida",
     "city": "Greater Noida",
     "locality": "Techzone IV",
     "updated": "2026-12-16",
-    "monthlyRent": 23000
+    "monthlyRent": 23000,
+    "info": {
+      "society": "S P Nx One",
+      "deposit": 46000,
+      "brokerage": 11500,
+      "negotiable": false,
+      "builtUp": 550,
+      "carpet": 500,
+      "floor": "1 of 17 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "availability": "Available now",
+      "metro": "Noida Sector 51 Metro Station",
+      "metroKm": 7.6
+    }
   },
   {
     "locality": "Techzone IV",
     "city": "Greater Noida",
     "url": "https://housing.com/rent/19651850-580-sqft-1-bhk-apartment-on-rent-in-noida-extension-greater-noida",
     "updated": "2026-12-16",
-    "monthlyRent": 21000
+    "monthlyRent": 21000,
+    "info": {
+      "society": "Habitech Panchtatva Phase 1",
+      "deposit": 20000,
+      "brokerage": 10000,
+      "negotiable": false,
+      "builtUp": 580,
+      "metro": "Noida Sector 50 Metro Station",
+      "metroKm": 11.1
+    }
   },
   {
     "locality": "Techzone IV",
     "city": "Greater Noida",
     "url": "https://housing.com/rent/21165830-480-sqft-1-bhk-apartment-on-rent-in-noida-extension-greater-noida",
     "updated": "2026-12-16",
-    "monthlyRent": 21000
+    "monthlyRent": 21000,
+    "info": {
+      "society": "Habitech Panchtatva Phase 1",
+      "deposit": 21000,
+      "brokerage": 10500,
+      "negotiable": true,
+      "builtUp": 480,
+      "floor": "5 of 24 floors",
+      "bathrooms": 1,
+      "balconies": 2,
+      "parking": "1 Covered and 1 Open Parking",
+      "availability": "Available now",
+      "facing": "North-East"
+    }
   },
   {
     "locality": "Sector 143",
     "city": "Noida",
     "url": "https://housing.com/rent/21332378-494-sqft-1-bhk-apartment-on-rent-in-sector-143-noida",
     "updated": "2026-12-16",
-    "monthlyRent": 22000
+    "monthlyRent": 22000,
+    "info": {
+      "society": "Logix Blossom Zest",
+      "deposit": 22000,
+      "brokerage": 0,
+      "negotiable": false,
+      "builtUp": 494,
+      "floor": "6 of 18 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "availability": "Available now",
+      "metro": "Noida Sector 143 Metro Station",
+      "metroKm": 1.3
+    }
   },
   {
     "locality": "Techzone IV",
     "city": "Greater Noida",
     "url": "https://housing.com/rent/21514183-540-sqft-1-bhk-apartment-on-rent-in-noida-extension-greater-noida",
     "updated": "2026-12-16",
-    "monthlyRent": 19000
+    "monthlyRent": 19000,
+    "info": {
+      "society": "Habitech Panchtatva Phase 1",
+      "deposit": 19000,
+      "brokerage": 9500,
+      "negotiable": true,
+      "maintenance": 2000,
+      "builtUp": 540,
+      "floor": "7 of 24 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "1 Covered and 1 Open Parking",
+      "availability": "Available now"
+    }
   },
   {
     "locality": "Sector 50",
     "city": "Noida",
     "url": "https://housing.com/rent/21563417-950-sqft-1-bhk-apartment-on-rent-in-sector-50-noida",
     "updated": "2026-12-16",
-    "monthlyRent": 8000
+    "monthlyRent": 8000,
+    "info": {
+      "society": "Antriksh Green Society",
+      "deposit": 8000,
+      "brokerage": 0,
+      "negotiable": false,
+      "builtUp": 950,
+      "carpet": 540,
+      "floor": "5 of 40 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "1 Covered and 1 Open Parking",
+      "availability": "Available now",
+      "metro": "Noida Sector 50 Metro Station",
+      "metroKm": 1.4,
+      "facing": "South-West",
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Sector 120",
     "city": "Noida",
     "url": "https://housing.com/rent/21678994-585-sqft-1-bhk-apartment-on-rent-in-sector-120-noida",
     "updated": "2026-12-16",
-    "monthlyRent": 26000
+    "monthlyRent": 26000,
+    "info": {
+      "society": "RG Residency",
+      "deposit": 26000,
+      "brokerage": 26000,
+      "negotiable": true,
+      "builtUp": 585,
+      "carpet": 499,
+      "floor": "8 of 24 floors",
+      "bathrooms": 1,
+      "balconies": 2,
+      "parking": "No Parking",
+      "availability": "Available now",
+      "facing": "East",
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "url": "https://housing.com/rent/21616182-690-sqft-1-bhk-apartment-on-rent-in-knowledge-park-3-greater-noida",
     "city": "Greater Noida",
     "locality": "Knowledge Park III",
     "updated": "2026-12-15",
-    "monthlyRent": 25000
+    "monthlyRent": 25000,
+    "info": {
+      "society": "Beetle Orchid",
+      "deposit": 25000,
+      "brokerage": 12500,
+      "negotiable": true,
+      "builtUp": 690,
+      "carpet": 590,
+      "floor": "6 of 14 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "1 Covered and 1 Open Parking",
+      "availability": "Available now",
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "url": "https://housing.com/rent/21666024-420-sqft-1-bhk-apartment-on-rent-in-sector-137-noida",
     "city": "Noida",
     "locality": "Sector 137",
     "updated": "2026-12-15",
-    "monthlyRent": 20000
+    "monthlyRent": 20000,
+    "info": {
+      "society": "Supertech Ecociti",
+      "deposit": 20000,
+      "brokerage": 10000,
+      "negotiable": false,
+      "maintenance": 1300,
+      "builtUp": 420,
+      "floor": "9 of 20 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "availability": "Available now",
+      "metro": "Noida Sector 137 Metro Station",
+      "metroKm": 1.3
+    }
   },
   {
     "locality": "Sector 76",
     "city": "Noida",
     "url": "https://housing.com/rent/21652059-550-sqft-1-bhk-apartment-on-rent-in-sector-76-noida",
     "updated": "2026-12-15",
-    "monthlyRent": 16000
+    "monthlyRent": 16000,
+    "info": {
+      "society": "Amrapali Silicon City",
+      "deposit": 16000,
+      "brokerage": 8000,
+      "negotiable": true,
+      "builtUp": 550,
+      "floor": "12 of 18 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "availability": "Available now",
+      "metro": "Noida Sector 76 Metro Station",
+      "metroKm": 0.3
+    }
   },
   {
     "locality": "Sector 168",
     "city": "Noida",
     "url": "https://housing.com/rent/20981723-495-sqft-1-bhk-apartment-on-rent-in-sector-168-noida-v2",
     "updated": "2026-12-13",
-    "monthlyRent": 22500
+    "monthlyRent": 22500,
+    "info": {
+      "society": "Urbtech Xaviers",
+      "deposit": 22500,
+      "brokerage": 11250,
+      "negotiable": false,
+      "builtUp": 495,
+      "carpet": 400,
+      "floor": "12 of 21 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "1 Covered Parking",
+      "availability": "Available now",
+      "facing": "East",
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Sector 51",
     "city": "Noida",
     "url": "https://housing.com/rent/21618693-650-sqft-1-bhk-apartment-on-rent-in-sector-51-noida",
     "updated": "2026-12-13",
-    "monthlyRent": 10000
+    "monthlyRent": 10000,
+    "info": {
+      "society": "Park View Apartments",
+      "deposit": 10000,
+      "brokerage": 0,
+      "negotiable": false,
+      "builtUp": 650,
+      "carpet": 600,
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "No Parking",
+      "availability": "Available now",
+      "metro": "Sector 34 Noida Metro Station",
+      "metroKm": 0.5,
+      "facing": "East",
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Sector 62",
     "city": "Noida",
     "url": "https://housing.com/rent/21646717-760-sqft-1-bhk-apartment-on-rent-in-sector-62-noida",
     "updated": "2026-12-13",
-    "monthlyRent": 9000
+    "monthlyRent": 9000,
+    "info": {
+      "society": "Swagatam Apartments",
+      "deposit": 0,
+      "brokerage": 0,
+      "negotiable": false,
+      "builtUp": 760,
+      "carpet": 650,
+      "floor": "3 of 12 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "1 Covered and 1 Open Parking",
+      "availability": "Available now",
+      "facing": "South-West",
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Sector 168",
     "city": "Noida",
     "url": "https://housing.com/rent/21659741-506-sqft-1-bhk-apartment-on-rent-in-sector-168-noida",
     "updated": "2026-12-13",
-    "monthlyRent": 26500
+    "monthlyRent": 26500,
+    "info": {
+      "society": "Nimbus The Golden Palms",
+      "deposit": 26500,
+      "brokerage": 13250,
+      "negotiable": true,
+      "builtUp": 506,
+      "carpet": 495,
+      "floor": "22 of 31 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "availability": "Dec, 2026",
+      "metro": "Noida Sector 142 Metro Station",
+      "metroKm": 7
+    }
   },
   {
     "locality": "Sector 168",
     "city": "Noida",
     "url": "https://housing.com/rent/21660068-685-sqft-1-bhk-apartment-on-rent-in-sector-168-noida",
     "updated": "2026-12-13",
-    "monthlyRent": 32500
+    "monthlyRent": 32500,
+    "info": {
+      "society": "Sunworld Arista",
+      "deposit": 65000,
+      "brokerage": 16250,
+      "negotiable": true,
+      "builtUp": 685,
+      "carpet": 625,
+      "floor": "16 of 30 floors",
+      "bathrooms": 1,
+      "balconies": 2,
+      "parking": "1 Covered Parking",
+      "availability": "Available now",
+      "metro": "Noida Sector 142 Metro Station",
+      "metroKm": 6.9
+    }
   },
   {
     "locality": "Sector 62",
     "city": "Noida",
     "url": "https://housing.com/rent/21654136-650-sqft-1-bhk-apartment-on-rent-in-sector-62-noida",
     "updated": "2026-12-12",
-    "monthlyRent": 12000
+    "monthlyRent": 12000,
+    "info": {
+      "society": "Purvanchal Group Mecon Apartments",
+      "deposit": 12000,
+      "brokerage": 0,
+      "negotiable": false,
+      "builtUp": 650,
+      "carpet": 380,
+      "floor": "3 of 10 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "1 Covered and 1 Open Parking",
+      "availability": "Available now",
+      "facing": "East",
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Sector 3, Greater Noida West",
     "city": "Greater Noida",
     "url": "https://housing.com/rent/21656724-611-sqft-1-bhk-apartment-on-rent-in-noida-extension-noida",
     "updated": "2026-12-12",
-    "monthlyRent": 25000
+    "monthlyRent": 25000,
+    "info": {
+      "society": "Earthcon Casa grande 2",
+      "deposit": 50000,
+      "brokerage": 0,
+      "negotiable": false,
+      "builtUp": 611,
+      "bathrooms": 1,
+      "parking": "1 Open Parking",
+      "availability": "Available now",
+      "facing": "East",
+      "gas": "No",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Surajpur",
     "city": "Greater Noida",
     "url": "https://housing.com/rent/19112408-550-sqft-1-bhk-apartment-on-rent-in-surajpur-noida-v3",
     "updated": "2026-12-11",
-    "monthlyRent": 15000
+    "monthlyRent": 15000,
+    "info": {
+      "society": "Designarch E Homes",
+      "deposit": 15000,
+      "brokerage": 7500,
+      "negotiable": false,
+      "builtUp": 550,
+      "carpet": 500,
+      "floor": "8 of 14 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "No Parking",
+      "availability": "Available now",
+      "metro": "GNIDA Office Metro Station",
+      "metroKm": 4.8,
+      "gas": "No",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Sector 62",
     "city": "Noida",
     "url": "https://housing.com/rent/19526108-750-sqft-1-bhk-apartment-on-rent-in-sector-62-noida",
     "updated": "2026-12-11",
-    "monthlyRent": 10000
+    "monthlyRent": 10000,
+    "info": {
+      "society": "Varun Apartments",
+      "deposit": 10000,
+      "brokerage": 0,
+      "negotiable": false,
+      "builtUp": 750,
+      "carpet": 700,
+      "floor": "3 of 15 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "No Parking",
+      "availability": "Available now",
+      "facing": "East",
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Sector 75",
     "city": "Noida",
     "url": "https://housing.com/rent/21233537-650-sqft-1-bhk-apartment-on-rent-in-sector-75-noida",
     "updated": "2026-12-11",
-    "monthlyRent": 31000
+    "monthlyRent": 31000,
+    "info": {
+      "society": "Maxblis Grand Wellington",
+      "deposit": 31000,
+      "brokerage": 15500,
+      "negotiable": true,
+      "builtUp": 650,
+      "carpet": 550,
+      "floor": "12 of 17 floors",
+      "bathrooms": 1,
+      "balconies": 2,
+      "parking": "1 Covered and 1 Open Parking",
+      "availability": "Available now",
+      "facing": "North",
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Sector 137",
     "city": "Noida",
     "url": "https://housing.com/rent/21501131-500-sqft-1-bhk-apartment-on-rent-in-sector-137-noida",
     "updated": "2026-12-10",
-    "monthlyRent": 21000
+    "monthlyRent": 21000,
+    "info": {
+      "society": "Paras Tierea",
+      "deposit": 21000,
+      "brokerage": 10500,
+      "negotiable": false,
+      "maintenance": 2000,
+      "builtUp": 500,
+      "carpet": 450,
+      "floor": "26 of 28 floors",
+      "bathrooms": 1,
+      "balconies": 0,
+      "parking": "1 Open Parking",
+      "availability": "Available now",
+      "facing": "North-East",
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Sector 76",
     "city": "Noida",
     "url": "https://housing.com/rent/21606302-510-sqft-1-bhk-apartment-on-rent-in-sector-76-noida",
     "updated": "2026-12-10",
-    "monthlyRent": 17000
+    "monthlyRent": 17000,
+    "info": {
+      "society": "Amrapali Silicon City",
+      "deposit": 17000,
+      "brokerage": 8500,
+      "negotiable": true,
+      "builtUp": 510,
+      "floor": "12 of 18 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "availability": "Available now",
+      "metro": "Noida Sector 76 Metro Station",
+      "metroKm": 0.3
+    }
   },
   {
     "locality": "Sector 16C, Greater Noida West",
     "city": "Greater Noida",
     "url": "https://housing.com/rent/21634095-450-sqft-1-bhk-apartment-on-rent-in-noida-extension-noida",
     "updated": "2026-12-10",
-    "monthlyRent": 19000
+    "monthlyRent": 19000,
+    "info": {
+      "society": "Gaurs 14th Avenue",
+      "deposit": 19000,
+      "brokerage": 9500,
+      "negotiable": false,
+      "maintenance": 1300,
+      "builtUp": 450,
+      "carpet": 350,
+      "floor": "14 of 27 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "1 Covered and 1 Open Parking",
+      "availability": "Available now",
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Sector 62",
     "city": "Noida",
     "url": "https://housing.com/rent/21639852-620-sqft-1-bhk-apartment-on-rent-in-sector-62-noida",
     "updated": "2026-12-10",
-    "monthlyRent": 14000
+    "monthlyRent": 14000,
+    "info": {
+      "society": "Varun Apartments",
+      "deposit": 14000,
+      "brokerage": 0,
+      "negotiable": false,
+      "builtUp": 620,
+      "bathrooms": 1,
+      "availability": "Available now",
+      "metro": "Sector 62 Noida Metro Station",
+      "metroKm": 1.1,
+      "gas": "No",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Sector 143",
     "city": "Noida",
     "url": "https://housing.com/rent/21640418-400-sqft-1-bhk-apartment-on-rent-in-sector-143-noida",
     "updated": "2026-12-10",
-    "monthlyRent": 23000
+    "monthlyRent": 23000,
+    "info": {
+      "society": "Logix Blossom Zest",
+      "deposit": 23000,
+      "brokerage": 23000,
+      "negotiable": false,
+      "builtUp": 400,
+      "carpet": 350,
+      "floor": "4 of 20 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "1 Covered and 1 Open Parking",
+      "availability": "Available now",
+      "gas": "No",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Sector 137",
     "city": "Noida",
     "url": "https://housing.com/rent/21640479-449-sqft-1-bhk-apartment-on-rent-in-sector-137-noida",
     "updated": "2026-12-10",
-    "monthlyRent": 25000
+    "monthlyRent": 25000,
+    "info": {
+      "society": "Paras Tierea",
+      "deposit": 25000,
+      "brokerage": 12500,
+      "negotiable": false,
+      "maintenance": 2300,
+      "builtUp": 449,
+      "floor": "7 of 28 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "availability": "Available now",
+      "metro": "Noida Sector 142 Metro Station",
+      "metroKm": 2.9
+    }
   },
   {
     "locality": "Sector 137",
     "city": "Noida",
     "url": "https://housing.com/rent/21640576-400-sqft-1-bhk-apartment-on-rent-in-sector-137-noida",
     "updated": "2026-12-10",
-    "monthlyRent": 20000
+    "monthlyRent": 20000,
+    "info": {
+      "society": "Paras Tierea",
+      "deposit": 20000,
+      "brokerage": 10000,
+      "negotiable": false,
+      "maintenance": 2000,
+      "builtUp": 400,
+      "floor": "3 of 28 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "availability": "Available now",
+      "metro": "Noida Sector 142 Metro Station",
+      "metroKm": 2.9
+    }
   },
   {
     "locality": "Sector 137",
     "city": "Noida",
     "url": "https://housing.com/rent/21640661-454-sqft-1-bhk-apartment-on-rent-in-sector-137-noida",
     "updated": "2026-12-10",
-    "monthlyRent": 20000
+    "monthlyRent": 20000,
+    "info": {
+      "society": "Supertech Ecociti",
+      "deposit": 20000,
+      "brokerage": 10000,
+      "negotiable": false,
+      "builtUp": 454,
+      "floor": "5 of 20 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "availability": "Available now",
+      "metro": "Noida Sector 137 Metro Station",
+      "metroKm": 1.3
+    }
   },
   {
     "locality": "Sector 137",
     "city": "Noida",
     "url": "https://housing.com/rent/21643695-495-sqft-1-bhk-apartment-on-rent-in-sector-137-noida",
     "updated": "2026-12-10",
-    "monthlyRent": 24000
+    "monthlyRent": 24000,
+    "info": {
+      "society": "Ajnara Daffodil",
+      "deposit": 24000,
+      "brokerage": 12000,
+      "negotiable": false,
+      "maintenance": 2500,
+      "builtUp": 495,
+      "carpet": 400,
+      "floor": "6 of 14 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "No Parking",
+      "availability": "Available now",
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Sector 120",
     "city": "Noida",
     "url": "https://housing.com/rent/19977743-490-sqft-1-bhk-apartment-on-rent-in-sector-120-noida",
     "updated": "2026-12-09",
-    "monthlyRent": 24500
+    "monthlyRent": 24500,
+    "info": {
+      "society": "RG Residency",
+      "deposit": 24500,
+      "brokerage": 12250,
+      "negotiable": false,
+      "maintenance": 1500,
+      "builtUp": 490,
+      "carpet": 484,
+      "floor": "15 of 22 floors",
+      "bathrooms": 1,
+      "balconies": 2,
+      "parking": "No Parking",
+      "availability": "Available now",
+      "metro": "Noida Sector 51 Metro Station",
+      "metroKm": 4,
+      "facing": "North-East",
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Sector 49",
     "city": "Noida",
     "url": "https://housing.com/rent/21285881-750-sqft-1-bhk-apartment-on-rent-in-sector-49-noida",
     "updated": "2026-12-09",
-    "monthlyRent": 18000
+    "monthlyRent": 18000,
+    "info": {
+      "society": "Adarsh Group Hindon Vihar",
+      "deposit": 18000,
+      "brokerage": 18000,
+      "negotiable": true,
+      "builtUp": 750,
+      "carpet": 650,
+      "floor": "2 of 5 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "1 Open Parking",
+      "availability": "Available now",
+      "metro": "Noida Sector 76 Metro Station",
+      "metroKm": 3.4,
+      "gas": "No",
+      "gated": "No"
+    }
   },
   {
     "locality": "Sector 3, Greater Noida West",
     "city": "Greater Noida",
     "url": "https://housing.com/rent/21288537-600-sqft-1-bhk-apartment-on-rent-in-noida-extension-greater-noida",
     "updated": "2026-12-09",
-    "monthlyRent": 8000
+    "monthlyRent": 8000,
+    "info": {
+      "deposit": 8000,
+      "brokerage": 0,
+      "negotiable": false,
+      "builtUp": 600,
+      "bathrooms": 1,
+      "availability": "Available now",
+      "gas": "No",
+      "gated": "No"
+    }
   },
   {
     "locality": "Sector 50",
     "city": "Noida",
     "url": "https://housing.com/rent/21611059-400-sqft-1-bhk-apartment-on-rent-in-sector-50-noida",
     "updated": "2026-12-09",
-    "monthlyRent": 11000
+    "monthlyRent": 11000,
+    "info": {
+      "society": "Antriksh Green Society",
+      "deposit": 11000,
+      "brokerage": 0,
+      "negotiable": false,
+      "builtUp": 400,
+      "bathrooms": 1,
+      "availability": "Available now",
+      "metro": "Noida Sector 50 Metro Station",
+      "metroKm": 1.4,
+      "gas": "No",
+      "gated": "No"
+    }
   },
   {
     "locality": "Sector 137",
     "city": "Noida",
     "url": "https://housing.com/rent/21633065-350-sqft-1-bhk-apartment-on-rent-in-sector-137-noida",
     "updated": "2026-12-09",
-    "monthlyRent": 20000
+    "monthlyRent": 20000,
+    "info": {
+      "society": "Supertech Ecociti",
+      "deposit": 40000,
+      "brokerage": 10000,
+      "negotiable": false,
+      "maintenance": 1300,
+      "builtUp": 350,
+      "carpet": 300,
+      "floor": "10 of 21 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "availability": "Available now",
+      "metro": "Noida Sector 137 Metro Station",
+      "metroKm": 1.3
+    }
   },
   {
     "locality": "Sector 1, Greater Noida West",
     "city": "Greater Noida",
     "url": "https://housing.com/rent/21280718-598-sqft-1-bhk-apartment-on-rent-in-noida-extension-greater-noida",
     "updated": "2026-12-08",
-    "monthlyRent": 18000
+    "monthlyRent": 18000,
+    "info": {
+      "society": "Supertech Eco Village 1",
+      "deposit": 18000,
+      "brokerage": 0,
+      "negotiable": false,
+      "builtUp": 598,
+      "bathrooms": 1,
+      "availability": "Available now",
+      "gas": "No",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Sector 137",
     "city": "Noida",
     "url": "https://housing.com/rent/21598266-681-sqft-1-bhk-apartment-on-rent-in-sector-137-noida",
     "updated": "2026-12-08",
-    "monthlyRent": 12000
+    "monthlyRent": 12000,
+    "info": {
+      "society": "Ajnara Daffodil",
+      "deposit": 12000,
+      "brokerage": 0,
+      "negotiable": false,
+      "builtUp": 681,
+      "carpet": 461,
+      "floor": "5 of 19 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "1 Covered and 1 Open Parking",
+      "availability": "Available now",
+      "facing": "North",
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Sector 1, Greater Noida West",
     "city": "Greater Noida",
     "url": "https://housing.com/rent/21604742-595-sqft-1-bhk-apartment-on-rent-in-noida-extension-greater-noida",
     "updated": "2026-12-08",
-    "monthlyRent": 21000
+    "monthlyRent": 21000,
+    "info": {
+      "society": "Supertech Eco Village 1",
+      "deposit": 42000,
+      "brokerage": 10500,
+      "negotiable": true,
+      "builtUp": 595,
+      "carpet": 590,
+      "floor": "15 of 20 floors",
+      "bathrooms": 1,
+      "balconies": 2,
+      "parking": "1 Covered Parking",
+      "availability": "Available now",
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Sector 73",
     "city": "Noida",
     "url": "https://housing.com/rent/21623793-550-sqft-1-bhk-apartment-on-rent-in-sector-73-noida",
     "updated": "2026-12-08",
-    "monthlyRent": 17000
+    "monthlyRent": 17000,
+    "info": {
+      "deposit": 17000,
+      "brokerage": 8500,
+      "negotiable": false,
+      "builtUp": 550,
+      "floor": "6 of 7 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "1 Covered and 1 Open Parking",
+      "availability": "Available now",
+      "metro": "Noida Sector 50 Metro Station",
+      "metroKm": 2
+    }
   },
   {
     "locality": "Sector 104",
     "city": "Noida",
     "url": "https://housing.com/rent/21627484-530-sqft-1-bhk-apartment-on-rent-in-sector-104-noida",
     "updated": "2026-12-08",
-    "monthlyRent": 20000
+    "monthlyRent": 20000,
+    "info": {
+      "society": "Builders Hi Tech Homes",
+      "deposit": 40000,
+      "brokerage": 0,
+      "negotiable": false,
+      "builtUp": 530,
+      "bathrooms": 1,
+      "balconies": 2,
+      "availability": "Dec, 2027",
+      "gas": "No",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Sector 137",
     "city": "Noida",
     "url": "https://housing.com/rent/21629609-400-sqft-1-bhk-apartment-on-rent-in-sector-137-noida",
     "updated": "2026-12-08",
-    "monthlyRent": 20000
+    "monthlyRent": 20000,
+    "info": {
+      "society": "Supertech Ecociti",
+      "deposit": 20000,
+      "brokerage": 10000,
+      "negotiable": false,
+      "maintenance": 1300,
+      "builtUp": 400,
+      "bathrooms": 1,
+      "balconies": 1,
+      "metro": "Noida Sector 137 Metro Station",
+      "metroKm": 1.3
+    }
   },
   {
     "locality": "Sector 104",
     "city": "Noida",
     "url": "https://housing.com/rent/21514362-550-sqft-1-bhk-apartment-on-rent-in-sector-104-noida",
     "updated": "2026-12-07",
-    "monthlyRent": 21000
+    "monthlyRent": 21000,
+    "info": {
+      "deposit": 21000,
+      "brokerage": 0,
+      "negotiable": false,
+      "builtUp": 550,
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "1 Covered Parking",
+      "availability": "Available now",
+      "gas": "Yes",
+      "gated": "No"
+    }
   },
   {
     "locality": "Sector 104",
     "city": "Noida",
     "url": "https://housing.com/rent/21615707-591-sqft-1-bhk-apartment-on-rent-in-sector-104-noida",
     "updated": "2026-12-07",
-    "monthlyRent": 14000
+    "monthlyRent": 14000,
+    "info": {
+      "society": "ATS One Hamlet",
+      "deposit": 14000,
+      "brokerage": 0,
+      "negotiable": false,
+      "builtUp": 591,
+      "carpet": 420,
+      "floor": "6 of 34 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "1 Covered and 1 Open Parking",
+      "availability": "Available now",
+      "facing": "East",
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Sector 137",
     "city": "Noida",
     "url": "https://housing.com/rent/21239761-440-sqft-1-bhk-apartment-on-rent-in-sector-137-noida",
     "updated": "2026-12-06",
-    "monthlyRent": 23000
+    "monthlyRent": 23000,
+    "info": {
+      "society": "Paras Tierea",
+      "deposit": 23000,
+      "brokerage": 11500,
+      "negotiable": false,
+      "maintenance": 2500,
+      "builtUp": 440,
+      "floor": "2 of 28 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "availability": "Available now",
+      "metro": "Noida Sector 142 Metro Station",
+      "metroKm": 2.9
+    }
   },
   {
     "locality": "Sector 78",
     "city": "Noida",
     "url": "https://housing.com/rent/21261187-500-sqft-1-bhk-apartment-on-rent-in-sector-78-noida",
     "updated": "2026-12-06",
-    "monthlyRent": 26000
+    "monthlyRent": 26000,
+    "info": {
+      "society": "Nimbus The Hyde Park",
+      "deposit": 26000,
+      "brokerage": 18000,
+      "negotiable": false,
+      "maintenance": 1500,
+      "builtUp": 500,
+      "carpet": 450,
+      "floor": "11 of 21 floors",
+      "bathrooms": 1,
+      "balconies": 2,
+      "parking": "1 Covered and 1 Open Parking",
+      "availability": "Available now",
+      "metro": "Noida Sector 101 Metro Station",
+      "metroKm": 1.5,
+      "facing": "West",
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Sector 73",
     "city": "Noida",
     "url": "https://housing.com/rent/21572189-750-sqft-1-bhk-apartment-on-rent-in-sector-73-noida",
     "updated": "2026-12-06",
-    "monthlyRent": 17000
+    "monthlyRent": 17000,
+    "info": {
+      "deposit": 17000,
+      "brokerage": 0,
+      "negotiable": false,
+      "builtUp": 750,
+      "carpet": 700,
+      "floor": "1 of 6 floors",
+      "bathrooms": 1,
+      "availability": "Dec, 2026",
+      "facing": "South",
+      "gas": "No",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Knowledge Park III",
     "city": "Greater Noida",
     "url": "https://housing.com/rent/21599286-390-sqft-1-bhk-apartment-on-rent-in-knowledge-park-3-greater-noida",
     "updated": "2026-12-06",
-    "monthlyRent": 17000
+    "monthlyRent": 17000,
+    "info": {
+      "society": "Beetle Orchid",
+      "deposit": 17000,
+      "brokerage": 8500,
+      "negotiable": true,
+      "builtUp": 390,
+      "carpet": 380,
+      "floor": "3 of 14 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "1 Covered and 1 Open Parking",
+      "availability": "Available now",
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Knowledge Park III",
     "city": "Greater Noida",
     "url": "https://housing.com/rent/21614046-380-sqft-1-bhk-apartment-on-rent-in-knowledge-park-3-greater-noida",
     "updated": "2026-12-06",
-    "monthlyRent": 18000
+    "monthlyRent": 18000,
+    "info": {
+      "society": "Beetle Orchid",
+      "deposit": 18000,
+      "brokerage": 9000,
+      "negotiable": true,
+      "builtUp": 380,
+      "carpet": 360,
+      "floor": "6 of 14 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "No Parking",
+      "availability": "Available now",
+      "gas": "No",
+      "gated": "No"
+    }
   },
   {
     "locality": "Sector 119",
     "city": "Noida",
     "url": "https://housing.com/rent/21615638-950-sqft-1-bhk-apartment-on-rent-in-sector-119-noida",
     "updated": "2026-12-06",
-    "monthlyRent": 28000
+    "monthlyRent": 28000,
+    "info": {
+      "society": "Eldeco Aamantran",
+      "deposit": 28000,
+      "brokerage": 28000,
+      "negotiable": true,
+      "maintenance": 2500,
+      "builtUp": 950,
+      "floor": "7 of 15 floors",
+      "bathrooms": 1,
+      "balconies": 2,
+      "parking": "1 Covered Parking",
+      "availability": "Available now",
+      "metro": "Noida Sector 51 Metro Station",
+      "metroKm": 4.6
+    }
   },
   {
     "locality": "Knowledge Park III",
     "city": "Greater Noida",
     "url": "https://housing.com/rent/21616118-360-sqft-1-bhk-apartment-on-rent-in-knowledge-park-3-greater-noida",
     "updated": "2026-12-06",
-    "monthlyRent": 18000
+    "monthlyRent": 18000,
+    "info": {
+      "society": "Beetle Orchid",
+      "deposit": 18000,
+      "brokerage": 9000,
+      "negotiable": true,
+      "builtUp": 360,
+      "carpet": 340,
+      "floor": "6 of 14 floors",
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "1 Covered and 1 Open Parking",
+      "availability": "Available now",
+      "metro": "Noida Sector 147 Metro Station",
+      "metroKm": 12.2,
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Sector 76",
     "city": "Noida",
     "url": "https://housing.com/rent/21599547-815-sqft-1-bhk-apartment-on-rent-in-sector-76-noida",
     "updated": "2026-12-05",
-    "monthlyRent": 12000
+    "monthlyRent": 12000,
+    "info": {
+      "society": "Amrapali Silicon City",
+      "deposit": 24000,
+      "brokerage": 0,
+      "negotiable": false,
+      "builtUp": 815,
+      "floor": "5 of 19 floors",
+      "bathrooms": 2,
+      "balconies": 1,
+      "parking": "1 Covered and 1 Open Parking",
+      "availability": "Available now",
+      "metro": "Noida Sector 76 Metro Station",
+      "metroKm": 0.3,
+      "facing": "East",
+      "gas": "Yes"
+    }
   },
   {
     "locality": "Sector 119",
     "city": "Noida",
     "url": "https://housing.com/rent/21608487-690-sqft-1-bhk-apartment-on-rent-in-sector-119-noida",
     "updated": "2026-12-05",
-    "monthlyRent": 28000
+    "monthlyRent": 28000,
+    "info": {
+      "society": "Eldeco Aamantran",
+      "deposit": 56000,
+      "brokerage": 28000,
+      "negotiable": true,
+      "maintenance": 1600,
+      "builtUp": 690,
+      "carpet": 600,
+      "floor": "11 of 15 floors",
+      "bathrooms": 1,
+      "balconies": 2,
+      "parking": "1 Covered Parking",
+      "availability": "Dec, 2026",
+      "metro": "Noida Sector 51 Metro Station",
+      "metroKm": 4.6,
+      "facing": "North-East",
+      "gas": "Yes",
+      "gated": "Yes"
+    }
   },
   {
     "locality": "Sector 73",
     "city": "Noida",
     "url": "https://housing.com/rent/21609405-430-sqft-1-bhk-apartment-on-rent-in-sector-73-noida",
     "updated": "2026-12-05",
-    "monthlyRent": 14500
+    "monthlyRent": 14500,
+    "info": {
+      "society": "Arihant apartment",
+      "deposit": 14500,
+      "brokerage": 0,
+      "negotiable": false,
+      "builtUp": 430,
+      "bathrooms": 1,
+      "balconies": 1,
+      "parking": "1 Covered Parking",
+      "availability": "Available now",
+      "gas": "No",
+      "gated": "No"
+    }
   }
 ]
