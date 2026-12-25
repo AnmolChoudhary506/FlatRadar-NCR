@@ -49,6 +49,9 @@ export default function Home({
             <br />
             in <em>Noida & Greater Noida</em>
           </h1>
+          <p className="dedication" lang="hi-Latn">
+            yeh sirf mere dost Ankit ke liye hai isliye ise koi aur use na krre....<strong lang="en" className="inline-block">Made by Anmol.</strong>
+          </p>
           <p>
             Browse recent ads for fully furnished 1 BHK flats and check
             availability directly with the advertiser.

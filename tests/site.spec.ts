@@ -306,3 +306,15 @@ for (const path of ["/map", "/rentals"])
     await button.click();
     await expect(page.locator(".satCredit")).toHaveCount(0);
   });
+
+test("homepage dedication fits desktop and mobile", async ({ page }) => {
+  await page.goto("/");
+  const note = page.locator(".hero h1 + .dedication");
+  await expect(note).toHaveText("yeh sirf mere dost Ankit ke liye hai isliye ise koi aur use na krre....Made by Anmol.");
+  await expect(note).toHaveCSS("background-color", "rgb(255, 223, 130)");
+  for (const width of [1440, 360]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect(note).toBeInViewport({ ratio: 1 });
+    expect(await note.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  }
+});

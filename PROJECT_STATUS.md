@@ -28,3 +28,5 @@ Added cost and property detail panels for 73 rental ads, including 23 listed mai
 Both maps support EOX satellite imagery. Sample properties are test fixtures only. Retired links redirect to rentals. Local API returned 73 distinct Housing.com links. Availability remains unverified. Local lint, type checks, production build, 9 unit tests and 15 browser tests passed.
 
 Restored 16 labelled examples at /demo only. Build, lint, typecheck and 9 unit tests passed. 15 of 16 browser checks passed initially. Both map checks passed after updating the assertion to allow the Demo navigation link.
+
+Added highlighted homepage dedication. Production build, lint, type checks, 9 unit tests and 17 browser tests passed including 360px and 1440px dedication checks.

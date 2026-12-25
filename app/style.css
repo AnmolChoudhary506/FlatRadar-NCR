@@ -1033,3 +1033,20 @@ td a {
     margin-left: auto;
   }
 }
+
+.hero .dedication {
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 18px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #ffdf82;
+  color: #171e2c;
+  font-size: clamp(16px, 1.3vw, 19px);
+  font-weight: 750;
+  line-height: 1.5;
+}
+.dedication strong {
+  margin-left: 0.3em;
+  font-weight: 850;
+}
