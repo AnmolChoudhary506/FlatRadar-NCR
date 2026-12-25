@@ -20,4 +20,4 @@ Set FEEDS_JSON to an array of objects with source, url and optional token. Each 
 ## Release
 Import the private repository on Vercel Hobby with Next.js defaults and main as production. Leave DATA_MODE=demo for a labelled preview. Configure the server variables above in Vercel and redeploy to switch to authorized records. Set NEXT_PUBLIC_SITE_URL to the final domain if needed. In GitHub Actions secrets add DATABASE_URL and FEEDS_JSON. Run Daily authorized imports manually and verify /sources. Scheduled at 00:30 UTC, execution time may vary. Dynamic pages read on request and API cache lifetime is 60 seconds. No webhook secret is required. No feeds means no successful sync.
 
-See PROJECT_STATUS.md and docs/sources.md for limits.
+See PROJECT_STATUS.md and docs/sources.md for limits.To test the deployed demo, set PLAYWRIGHT_BASE_URL to https://flatradar-ncr.vercel.app before running npx playwright test. Leave it unset to test localhost.
