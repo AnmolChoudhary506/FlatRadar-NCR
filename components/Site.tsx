@@ -168,6 +168,7 @@ export default function Site({
                 {((k === "compare" || k === "saved") && lists[k].length) || ""}
               </Link>
             ))}
+            <Link href="/demo">Demo</Link>
           </div>
           <Link className="allAds" href="/rentals">
             Rentals

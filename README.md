@@ -3,7 +3,7 @@
 Fully furnished 1 BHK rentals in Noida and Greater Noida. Next App Router, TypeScript, Tailwind, MapLibre with OpenFreeMap and OpenStreetMap, Recharts, PostgreSQL with PostGIS.
 
 ## Run
-Use Node 24. From the project folder run npm ci, then npm run dev. Open http://localhost:3000. For production run npm run build and npm start. Directory mode uses source-linked rental ads. Synthetic examples are confined to tests. No sign-in needed. WebGL and internet access are needed for the interactive basemap. No map token required.
+Use Node 24. From the project folder run npm ci, then npm run dev. Open http://localhost:3000. For production run npm run build and npm start. Directory mode uses source-linked rental ads. Synthetic examples are isolated on /demo and excluded from the rental API. No sign-in needed. WebGL and internet access are needed for the interactive basemap. No map token required.
 
 Run npm test, npm run lint and npx tsc --noEmit. With the production server listening on 127.0.0.1 port 3000 and Chrome installed, run npx playwright test. Browser tests assume directory mode.
 

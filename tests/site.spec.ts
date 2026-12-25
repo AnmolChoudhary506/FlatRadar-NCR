@@ -31,6 +31,13 @@ test("routes and admin lock", async ({ request }) => {
   expect((await request.post("/api/admin")).status()).toBe(403);
   expect((await request.get("/api/properties?bounds=bad")).status()).toBe(400);
 });
+test("separate demo catalogue", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Demo", exact: true }).click();
+  await expect(page.getByText("Demo listing")).toHaveCount(16);
+  await page.locator("summary").first().click();
+  await expect(page.getByText(/^Deposit/).first()).toBeVisible();
+});
 test("home and search", async ({ page }) => {
   await page.goto("/");
   await page.screenshot({ path: "test-results/home.png" });
@@ -273,7 +280,7 @@ test("rental costs expand in place on mobile", async ({ page }) => {
 for (const path of ["/map", "/rentals"])
   test("satellite imagery loads on " + path, async ({ page }) => {
     await page.goto(path);
-    await expect(page.locator("body")).not.toContainText(/demo/i);
+    await expect(page.locator("body")).not.toContainText(/demo (listing|apartment|fixtures)|Palm Residences/i);
     if (path === "/map")
       await expect(page.locator('.mapbox[data-rendered="yes"]')).toBeVisible({
         timeout: 20000,
