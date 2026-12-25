@@ -157,6 +157,9 @@ export default function SearchBar({
               <option key={s}>{s}</option>
             ))}
           </select>
+          {path === "/map" && q.get("demo") === "1" && (
+            <input type="hidden" name="demo" value="1" />
+          )}
           <input type="hidden" name="bounds" value={q.get("bounds") || ""} />
         </>
       )}

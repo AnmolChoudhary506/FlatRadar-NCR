@@ -1,3 +1,4 @@
+import "leaflet/dist/leaflet.css";
 import "@fontsource-variable/manrope";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./style.css";

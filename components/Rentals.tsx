@@ -1,3 +1,4 @@
+import Street from "./map/Street";
 import Link from "next/link";
 import { ArrowUpRight, MapPin, ArrowRight } from "lucide-react";
 import { cities, clean } from "@/lib/model";
@@ -56,6 +57,15 @@ export default function Rentals({
             <button className="primary">Find rentals</button>
             <Link href="/rentals">Reset</Link>
           </form>
+          {rows.length > 0 && (
+            <>
+              <Street ads={rows} />
+              <small>
+                Numbers show ad counts by approximate locality. Select a marker
+                to open ads. Apartment positions are unknown.
+              </small>
+            </>
+          )}
           <p>
             {rows.length} ad links · Newest first · Ads older than 21 days are
             hidden

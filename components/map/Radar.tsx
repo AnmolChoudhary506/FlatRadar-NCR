@@ -1,50 +1,70 @@
+import Street from "./Street";
 import * as gl from "maplibre-gl";
 import { useEffect, useRef, useState } from "react";
 import { money, type Flat } from "@/lib/model";
+type AreaPin = {
+  id: string;
+  city: string;
+  locality: string;
+  updated: string;
+  url: string;
+  coords: [number, number];
+};
 export default function Radar({
   data,
+  ads,
   focus,
   hover,
   target = "/explore",
 }: {
   data: Flat[];
+  ads?: AreaPin[];
   focus?: Flat;
   hover?: string;
   target?: string;
 }) {
+  const [fallback, setFallback] = useState(false);
   const box = useRef<HTMLDivElement>(null),
     map = useRef<gl.Map | null>(null),
     [three, setThree] = useState(true),
-    [street, setStreet] = useState(false),
-    [msg, message] = useState("Loading mapâ€¦");
+    [street, setStreet] = useState(true),
+    [msg, message] = useState("Loading map…");
   useEffect(() => {
+    if (fallback) return;
+    const points = ads ?? data;
     let m: gl.Map;
     try {
+      gl.setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
       m = new gl.Map({
         container: box.current!,
         style:
           "https://tiles.openfreemap.org/styles/" +
           (street ? "liberty" : "dark"),
-        center: (data.length === 1 && data[0].coords) || [77.432, 28.533],
-        zoom: data.length === 1 ? 15 : 10.4,
+        center: (points.length === 1 && points[0].coords) || [77.432, 28.533],
+        zoom: points.length === 1 ? 15 : 10.4,
         pitch: 45,
         maxPitch: 75,
       });
     } catch {
-      queueMicrotask(() => message("WebGL unavailable. Use list view."));
+      queueMicrotask(() => setFallback(true));
       return;
     }
     map.current = m;
+    const timeout = window.setTimeout(() => setFallback(true), 15000);
     const bounds = new gl.LngLatBounds();
-    for (const p of data) if (p.coords) bounds.extend(p.coords);
-    if (data.length > 1 && !bounds.isEmpty())
-      m.fitBounds(bounds, { padding: 60, maxZoom: 15, pitch: 45, duration: 0 });
+    for (const p of points) if (p.coords) bounds.extend(p.coords);
+    if (points.length > 1 && !bounds.isEmpty())
+      m.fitBounds(bounds, { padding: 80, maxZoom: 15, pitch: 45, duration: 0 });
     m.addControl(new gl.NavigationControl({ visualizePitch: true }));
     m.addControl(
       new gl.FullscreenControl({ container: box.current!.parentElement! }),
     );
-    m.on("error", () => message("Some map data unavailable"));
+    m.on("error", (e) => {
+      if (/worker failed/i.test(e.error.message)) setFallback(true);
+      else message("Some map data unavailable");
+    });
     m.on("load", () => {
+      clearTimeout(timeout);
       message("");
       for (const l of m.getStyle().layers)
         if (l.type === "fill-extrusion")
@@ -92,7 +112,7 @@ export default function Radar({
             new gl.Popup()
               .setLngLat(e.lngLat)
               .setText(
-                "Estimated height Â· " + f.properties.render_height + " m",
+                "Estimated height · " + f.properties.render_height + " m",
               )
               .addTo(m);
         });
@@ -103,14 +123,14 @@ export default function Radar({
     function draw() {
       markers.forEach((x) => x.remove());
       markers = [];
-      const groups = new Map<string, Flat[]>();
-      for (const p of data) {
+      const groups = new Map<string, (Flat | AreaPin)[]>();
+      for (const p of points) {
         if (!p.coords) continue;
         const pos = m.project(p.coords),
           key =
             m.getZoom() < 12
               ? [Math.floor(pos.x / 70), Math.floor(pos.y / 46)].join()
-              : p.society && p.accuracy === "Society Location"
+              : "rent" in p && p.society && p.accuracy === "Society Location"
                 ? p.locality + p.society
                 : p.coords.join();
         groups.set(key, [...(groups.get(key) || []), p]);
@@ -120,30 +140,48 @@ export default function Radar({
           el = document.createElement("button");
         el.className = "marker";
         el.dataset.ids = g.map((x) => x.id).join(" ");
-        el.textContent =
-          money(Math.min(...g.map((x) => x.rent))) +
-          (g.length > 1 ? " Â· " + g.length : "");
-        el.onclick = (event) => { event.stopPropagation();
+        el.title = Array.from(new Set(g.map((x) => x.locality))).join(", ");
+        el.textContent = ads
+          ? g.length + (g.length === 1 ? " ad" : " ads")
+          : money(
+              Math.min(...g.map((x) => ("rent" in x ? x.rent : Infinity))),
+            ) + (g.length > 1 ? " · " + g.length : "");
+        el.onclick = (event) => {
+          event.stopPropagation();
           const list = document.createElement("div");
           list.className = "popupList";
           for (const x of g) {
             const link = document.createElement("a");
+            if (!("rent" in x)) {
+              link.href = x.url;
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+              link.textContent =
+                x.locality +
+                " · Housing.com #" +
+                x.id +
+                " · " +
+                x.updated +
+                " ↗";
+              list.append(link);
+              continue;
+            }
             link.href = "/property/" + x.id;
             link.textContent =
-              (x.demo ? "Demo Listing Â· " : "") +
+              (x.demo ? "Demo Listing · " : "") +
               x.title +
-              " Â· " +
+              " · " +
               money(x.rent) +
-              " Â· " +
+              " · " +
               x.accuracy +
-              " â†’";
+              " →";
             list.append(link);
             if (x.url) {
               const a = document.createElement("a");
               a.href = x.url;
               a.target = "_blank";
               a.rel = "noopener noreferrer";
-              a.textContent = "Original listing â†—";
+              a.textContent = "Original listing ↗";
               list.append(a);
             }
           }
@@ -157,10 +195,11 @@ export default function Radar({
     draw();
     m.on("moveend", draw);
     return () => {
+      clearTimeout(timeout);
       map.current = null;
       m.remove();
     };
-  }, [data, street]);
+  }, [data, ads, street, fallback]);
   useEffect(() => {
     box.current
       ?.querySelectorAll<HTMLElement>(".marker")
@@ -189,8 +228,18 @@ export default function Radar({
       });
     }
   }, [focus]);
+  if (fallback)
+    return (
+      <Street
+        ads={ads}
+        data={data}
+        focus={focus}
+        hover={hover}
+        target={target}
+      />
+    );
   return (
-    <div className="mapbox">
+    <div className="mapbox" data-rendered={msg === "" ? "yes" : "pending"}>
       <div className="absolute inset-0" ref={box} />
       <div className="controls">
         <button
@@ -231,7 +280,7 @@ export default function Radar({
         </button>
       </div>
       <small className="legend">
-        {msg || "Zoom in for buildings Â· Heights estimated"}
+        {msg || "Zoom in for buildings · Heights estimated"}
       </small>
     </div>
   );

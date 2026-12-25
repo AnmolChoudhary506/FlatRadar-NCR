@@ -49,7 +49,7 @@ test("saved and comparison", async ({ page }) => {
 });
 test("map markers, popup, area", async ({ page }) => {
   page.on("pageerror", (e) => console.log(e.message));
-  await page.goto("/map");
+  await page.goto("/map?demo=1");
   await expect(page.locator(".marker").first()).toBeVisible({ timeout: 12000 });
   await expect(page.locator(".maplibregl-canvas")).toBeVisible();
   await page.getByText("2D", { exact: true }).click();
@@ -103,4 +103,61 @@ test("recent ads stay separate and can be filtered by city", async ({
       );
     } else await expect(page.getByText(/No recent ads/)).toBeVisible();
   }
+});
+
+test("vector map worker loads roads and labels", async ({ page }) => {
+  const tiles = page.waitForResponse(
+    (r) =>
+      r.url().includes("tiles.openfreemap.org") &&
+      r.url().includes(".pbf") &&
+      r.ok(),
+    { timeout: 25000 },
+  );
+  await page.goto("/map");
+  await tiles;
+  await expect(page.locator(".marker").first()).toContainText("ad");
+  await page.locator(".marker").first().click();
+  await expect(page.locator(".popupList a").first()).toHaveAttribute(
+    "href",
+    /^https:\/\/housing\.com\/rent\//,
+  );
+  await expect(page.locator('.mapbox[data-rendered="yes"]')).toBeVisible({
+    timeout: 20000,
+  });
+  await page.screenshot({ path: "test-results/vector.png" });
+});
+test("mobile rental map loads street tiles and opens source links", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/rentals");
+  if (await page.locator(".rentalLink").count()) {
+    await expect(page.locator(".leaflet-tile-loaded").first()).toBeVisible({
+      timeout: 15000,
+    });
+    await page.screenshot({ path: "test-results/street.png" });
+    await page.locator(".streetPin").first().click();
+    await expect(page.locator(".popupList a").first()).toHaveAttribute(
+      "href",
+      /^https:\/\/housing\.com\/rent\//,
+    );
+  }
+});
+test("unsupported WebGL falls back to an interactive street map", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext;
+    Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
+      value: function (name: string, ...args: unknown[]) {
+        if (name.startsWith("webgl")) return null;
+        return Reflect.apply(get, this, [name, ...args]);
+      },
+    });
+  });
+  await page.goto("/map");
+  await expect(page.locator(".leaflet-tile-loaded").first()).toBeVisible({
+    timeout: 15000,
+  });
+  await expect(page.locator(".streetPin").first()).toBeVisible();
 });

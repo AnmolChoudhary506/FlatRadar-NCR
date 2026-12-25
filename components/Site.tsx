@@ -1,4 +1,6 @@
 "use client";
+import { listings } from "@/lib/rentals";
+import { areas } from "@/lib/areas";
 import Link from "next/link";
 import { useState, useEffect, useMemo } from "react";
 import dynamic from "next/dynamic";
@@ -109,6 +111,18 @@ export default function Site({
     page = Math.max(1, Number(q.get("page")) || 1),
     sources = Array.from(new Set(data.map((p) => p.source))),
     last = logs.find((l) => l.ok);
+  const pins = useMemo(() => {
+    if (route !== "map" || !demo || q.get("demo") === "1") return undefined;
+    const b = q.get("bounds")?.split(",").map(Number);
+    return listings(today).flatMap((ad) => {
+      const point = areas[ad.locality];
+      if (!point || (q.get("city") && ad.city !== q.get("city"))) return [];
+      const [lat, lng] = point;
+      if (b && (lng < b[0] || lng > b[2] || lat < b[1] || lat > b[3]))
+        return [];
+      return [{ ...ad, coords: [lng, lat] as [number, number] }];
+    });
+  }, [q, route, demo, today]);
   const toolbar = <SearchBar q={q} path={"/" + route} sources={sources} />;
   const cards = (items: Flat[]) => (
     <div className="cards">
@@ -172,11 +186,40 @@ export default function Site({
           cards={cards(data.slice(0, 3))}
           geo={<Geo data={data} />}
         />
+      ) : pins ? (
+        <div className="full adMap">
+          <div className="list">
+            <div className="row">
+              <h2>{pins.length} rental ads</h2>
+              <Link href="/rentals">List view →</Link>
+            </div>
+            <div className="wrap">
+              <Link className="chip" href="/map">
+                Both cities
+              </Link>
+              {["Noida", "Greater Noida"].map((c) => (
+                <Link
+                  className="chip"
+                  key={c}
+                  href={"/map?city=" + encodeURIComponent(c)}
+                >
+                  {c}
+                </Link>
+              ))}
+              <Link href="/map?demo=1">Demo map</Link>
+            </div>
+            <small>
+              Approximate localities · Tap a count for ad links. Confirm
+              availability on Housing.com.
+            </small>
+          </div>
+          <Geo data={data} ads={pins} target="/map" />
+        </div>
       ) : explore || map ? (
         <>
           {demo && (
             <div className="adStrip">
-              <Link href="/rentals">Browse recent rental ads ↗</Link> ·{" "}
+              <Link href="/rentals">View rental ad map ↗</Link> ·{" "}
               {map ? "Map" : "Explorer"} uses demo data
             </div>
           )}
@@ -185,7 +228,12 @@ export default function Site({
             <div className="list">
               <div className="row">
                 <h2>{results.length} apartments</h2>
-                <a href={(map ? "/explore?" : "/map?") + query}>
+                <a
+                  href={
+                    (map ? "/explore?" : demo ? "/map?demo=1&" : "/map?") +
+                    query
+                  }
+                >
                   {map ? "List view" : "Map view"}
                 </a>
               </div>
@@ -327,8 +375,8 @@ export default function Site({
             <>
               {demo && (
                 <div className="adStrip">
-                  <Link href="/rentals">Browse recent rental ads ↗</Link> ·{" "}
-                  {map ? "Map" : "Explorer"} uses demo data
+                  <Link href="/rentals">View rental ad map ↗</Link> · Insights{" "}
+                  uses demo data
                 </div>
               )}
               {toolbar}

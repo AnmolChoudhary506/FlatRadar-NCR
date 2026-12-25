@@ -65,7 +65,7 @@ export default function Home({
             </span>
             <Link href="/map">
               <Map />
-              {demo ? "Demo 3D Map" : "Explore 3D Map"} <ArrowRight />
+              Explore 3D Map <ArrowRight />
             </Link>
           </div>
           <Link className="primary rentalCta" href="/rentals">
@@ -108,8 +108,8 @@ export default function Home({
           ))}
         </div>
         <div className="row">
-          <h2>Explore the neighbourhood</h2>
-          <Link href="/map">Full map →</Link>
+          <h2>{demo ? "Demo neighbourhoods" : "Explore the neighbourhood"}</h2>
+          <Link href={demo ? "/map?demo=1" : "/map"}>Full map →</Link>
         </div>
         {geo}
         <h2>How it works</h2>

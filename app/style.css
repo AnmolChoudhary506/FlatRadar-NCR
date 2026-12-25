@@ -700,3 +700,117 @@ td a {
     width: 100%;
   }
 }
+.street {
+  isolation: isolate;
+}
+.streetSurface {
+  height: 100%;
+  width: 100%;
+  background: #233043;
+}
+.streetPin {
+  display: grid;
+  place-items: center;
+  background: #083937;
+  color: #fff;
+  border: 2px solid #49e3bb;
+  min-width: 32px;
+  width: max-content;
+  height: 32px;
+  padding: 0 6px;
+  border-radius: 20px;
+  font:
+    800 13px "Manrope Variable",
+    sans-serif;
+  box-shadow: 0 2px 7px #0006;
+}
+.streetPin.hot,
+.streetPin:hover {
+  background: #49e3bb;
+  color: #111827;
+}
+.street .leaflet-control-attribution a {
+  display: inline;
+  font-size: 11px;
+}
+.street .leaflet-popup-content {
+  color: #111827;
+}
+.street .leaflet-popup-content a {
+  color: #14614e;
+}
+.areaSearch,
+.mapError {
+  position: absolute;
+  z-index: 1100;
+  top: 12px;
+  right: 12px;
+}
+.mapError {
+  top: 50%;
+  background: #111827;
+  padding: 14px;
+}
+.rentals .street {
+  height: clamp(360px, 52vh, 590px);
+  margin: 12px 0;
+}
+.rentals > .mapbox + small {
+  margin-bottom: 20px;
+}
+@media (max-width: 740px) {
+  .split {
+    display: flex;
+    flex-direction: column;
+  }
+  .split .mapbox {
+    display: block;
+    order: -1;
+    position: relative;
+    top: 0;
+    height: 340px;
+    width: 100%;
+  }
+  .split .list {
+    width: 100%;
+  }
+  .full .mapbox {
+    height: 65dvh;
+  }
+  .full .list h2 {
+    font-size: 18px;
+  }
+  .controls {
+    flex-wrap: wrap;
+    max-width: calc(100% - 54px);
+  }
+}
+.adMap .list {
+  padding-bottom: 14px;
+}
+.adMap h2 {
+  margin: 12px 0 0;
+}
+.adMap .mapbox {
+  height: calc(100dvh - 234px);
+}
+.adMap .wrap {
+  padding: 8px 0;
+}
+.adMap .chip {
+  padding: 5px 12px;
+}
+.adMap .marker {
+  border: 2px solid #074c42;
+  box-shadow: 0 2px 7px #0003;
+}
+@media (max-width: 740px) {
+  .adMap .wrap {
+    gap: 6px;
+  }
+  .adMap .chip,
+  .adMap .wrap a {
+    font-size: 12px;
+    padding: 4px 7px;
+  }
+}
