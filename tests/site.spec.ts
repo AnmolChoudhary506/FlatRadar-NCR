@@ -77,3 +77,30 @@ test("mobile", async ({ page }) => {
   await page.getByRole("link", { name: "Saved", exact: true }).click();
   await expect(page).toHaveURL(/saved/);
 });
+
+test("recent ads stay separate and can be filtered by city", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Browse recent rental ads" }).click();
+  await expect(page).toHaveURL(/rentals/);
+  await expect(page.getByText("Demo Listing")).toHaveCount(0);
+  for (const city of ["Noida", "Greater Noida"]) {
+    await page.getByLabel("Rental city").selectOption(city);
+    await page.getByRole("button", { name: "Find rentals" }).click();
+    await expect(page).toHaveURL(
+      new RegExp("city=" + city.replace(" ", "[+]")),
+    );
+    const rows = page.locator(".rentalLink");
+    if (await rows.count()) {
+      await expect(rows.first()).toHaveAttribute(
+        "href",
+        /^https:\/\/housing\.com\/rent\/\d+-/,
+      );
+      await expect(rows.first()).toHaveAttribute("rel", "noopener noreferrer");
+      expect(await rows.locator("small:first-child").allTextContents()).toEqual(
+        Array(await rows.count()).fill(city),
+      );
+    } else await expect(page.getByText(/No recent ads/)).toBeVisible();
+  }
+});

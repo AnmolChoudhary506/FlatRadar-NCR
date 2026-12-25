@@ -1,3 +1,4 @@
+import Rentals from "./Rentals";
 import Link from "next/link";
 import {
   Map,
@@ -13,12 +14,14 @@ import {
 import { money, places, median, type Flat } from "@/lib/model";
 import SearchBar from "./filters/Search";
 export default function Home({
+  today,
   data,
   demo,
   last,
   cards,
   geo,
 }: {
+  today: string;
   data: Flat[];
   demo: boolean;
   last?: string;
@@ -49,8 +52,8 @@ export default function Home({
             in <em>Noida & Greater Noida</em>
           </h1>
           <p>
-            Discover fully furnished 1 BHK apartments from multiple property
-            platforms in one place.
+            Browse recent ads for fully furnished 1 BHK flats and check
+            availability directly with the advertiser.
           </p>
           <div className="badges">
             <span>
@@ -62,13 +65,18 @@ export default function Home({
             </span>
             <Link href="/map">
               <Map />
-              Explore 3D Map <ArrowRight />
+              {demo ? "Demo 3D Map" : "Explore 3D Map"} <ArrowRight />
             </Link>
           </div>
-          <SearchBar hero />
+          <Link className="primary rentalCta" href="/rentals">
+            Browse recent rental ads <ArrowRight />
+          </Link>
         </main>
       </div>
       <main>
+        <Rentals today={today} preview />
+        <h2>{demo ? "Explore the demo catalogue" : "Explore apartments"}</h2>
+        <SearchBar hero />
         <div className="stats">
           {stats.map(([k, v, I]) => (
             <div key={k}>
@@ -81,7 +89,7 @@ export default function Home({
           ))}
         </div>
         <div className="row">
-          <h2>Featured apartments</h2>
+          <h2>{demo ? "Demo apartments" : "Featured apartments"}</h2>
           <Link href="/explore">
             View all <ArrowRight />
           </Link>
@@ -108,7 +116,9 @@ export default function Home({
         <section>
           Search by budget and locality, compare costs and follow the original
           link to verify availability.{" "}
-          {demo ? "All homes shown are synthetic examples." : ""}{" "}
+          {demo
+            ? "The explorer, map and insights use synthetic examples. Recent ads open separately on Housing.com."
+            : ""}{" "}
           <Link href="/sources">Data sources →</Link>
         </section>
         <h2>Rental market insights</h2>

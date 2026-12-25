@@ -28,6 +28,7 @@ const links = [
   ["insights", "Insights", ChartNoAxesCombined],
 ] as const;
 export default function Site({
+  today,
   route,
   id,
   data,
@@ -35,6 +36,7 @@ export default function Site({
   demo,
   logs,
 }: {
+  today: string;
   route: string;
   id: string;
   data: Flat[];
@@ -149,7 +151,7 @@ export default function Site({
           </div>
           {demo && (
             <Link className="demo" href="/sources">
-              ●　Demo mode
+              Demo tools
             </Link>
           )}
           <button
@@ -163,6 +165,7 @@ export default function Site({
       </header>
       {!route ? (
         <Home
+          today={today}
           data={data}
           demo={demo}
           last={last?.at}
@@ -171,6 +174,12 @@ export default function Site({
         />
       ) : explore || map ? (
         <>
+          {demo && (
+            <div className="adStrip">
+              <Link href="/rentals">Browse recent rental ads ↗</Link> ·{" "}
+              {map ? "Map" : "Explorer"} uses demo data
+            </div>
+          )}
           {toolbar}
           <div className={map ? "full" : "split"}>
             <div className="list">
@@ -316,6 +325,12 @@ export default function Site({
           )}
           {route === "insights" && (
             <>
+              {demo && (
+                <div className="adStrip">
+                  <Link href="/rentals">Browse recent rental ads ↗</Link> ·{" "}
+                  {map ? "Map" : "Explorer"} uses demo data
+                </div>
+              )}
               {toolbar}
               <Charts data={results} />
             </>
@@ -326,8 +341,8 @@ export default function Site({
                 {demo
                   ? "Demo mode · Sample images, locations and prices are illustrative."
                   : "Only authorized imports are shown."}{" "}
-                Daily refresh target 06:00 IST. Last success{" "}
-                {last?.at || "none"}.
+                <Link href="/rentals">Recent external ads ↗</Link> · Feed
+                refresh target 06:00 IST. Last success {last?.at || "none"}.
               </section>
               {[
                 "Magicbricks",

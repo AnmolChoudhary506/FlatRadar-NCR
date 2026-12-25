@@ -42,3 +42,18 @@ it("respects denied access", async () => {
   expect(fetch).toHaveBeenCalledTimes(1);
   vi.unstubAllGlobals();
 });
+
+import { listings, rentalSchema } from "../lib/rentals";
+import records from "../lib/rentals.json";
+it("accepts only direct housing rental links and hides stale ads", () => {
+  for (const r of records) expect(rentalSchema.safeParse(r).success).toBe(true);
+  expect(
+    rentalSchema.safeParse({ ...records[0], url: "https://housing.com/" })
+      .success,
+  ).toBe(false);
+  expect(listings("2099-01-01")).toEqual([]);
+  expect(listings("2020-01-01")).toEqual([]);
+  expect(
+    new Set(records.map((x) => x.url.split("/").pop()?.split("-")[0])).size,
+  ).toBe(records.length);
+});

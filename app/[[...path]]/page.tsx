@@ -1,3 +1,4 @@
+import { istDate } from "@/lib/rentals";
 import Site from "@/components/Site";
 import { read } from "@/lib/database";
 import { notFound } from "next/navigation";
@@ -36,6 +37,7 @@ export default async function Page({
   if (route === "property" && !store.data.some((p) => p.id === id)) notFound();
   return (
     <Site
+      today={istDate()}
       key={route + id + q}
       route={route}
       id={id}

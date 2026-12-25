@@ -644,3 +644,59 @@ td a {
 .maplibregl-popup-content {
   color: #111827;
 }
+
+.rentalCta {
+  padding: 16px 26px;
+  font-size: 16px;
+}
+.rentals p,
+.adStrip {
+  color: #b9c7d6;
+}
+.adStrip {
+  padding: 8px 4%;
+  font-size: 13px;
+}
+.rentals .cards,
+.rentalPreview {
+  margin-top: 20px;
+}
+.rentalPreview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.rentalLink {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px;
+  background: #111827;
+  transition: border-color 0.2s;
+}
+.rentalLink:hover {
+  border-color: var(--mint);
+}
+.rentalLink small,
+.rentalLink span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rentalLink span {
+  margin-top: 16px;
+}
+.rentalLink h3 {
+  font-size: 21px;
+}
+.rentals .row a {
+  white-space: nowrap;
+}
+@media (max-width: 740px) {
+  .rentalPreview {
+    grid-template-columns: 1fr;
+  }
+  .rentals input {
+    width: 100%;
+  }
+}
