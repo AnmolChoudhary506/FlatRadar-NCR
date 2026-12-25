@@ -70,7 +70,10 @@ export default function Home({
           </div>
           <Link className="primary rentalCta" href="/rentals">
             Browse recent rental ads <ArrowRight />
-          </Link>
+          </Link>{" "}
+          <a className="areaJump" href="#areas">
+            Browse by area ↓
+          </a>
         </main>
       </div>
       <main>
@@ -95,7 +98,7 @@ export default function Home({
           </Link>
         </div>
         {cards}
-        <h2>Popular localities</h2>
+        <h2>{demo ? "Demo localities" : "Popular localities"}</h2>
         <div className="wrap">
           {places.map((x) => (
             <Link

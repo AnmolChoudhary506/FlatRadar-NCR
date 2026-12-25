@@ -161,3 +161,31 @@ test("unsupported WebGL falls back to an interactive street map", async ({
   });
   await expect(page.locator(".streetPin").first()).toBeVisible();
 });
+
+test("area counts open the exact matching city and sector", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const links = page.locator("#areas .areaChoice");
+  if (!(await links.count())) {
+    await expect(page.getByText("No recent ads in either city.")).toBeVisible();
+    return;
+  }
+  const link = links.first();
+  const name = await link.locator("span").innerText();
+  const count = parseInt(await link.locator("b").innerText());
+  const city = await link
+    .locator("xpath=ancestor::section")
+    .locator("h3")
+    .innerText();
+  await link.click();
+  await expect(page).toHaveURL(/area=.*#results/);
+  const rows = page.locator(".rentalLink");
+  await expect(rows).toHaveCount(count);
+  expect(await rows.locator("h3").allTextContents()).toEqual(
+    Array(count).fill(name),
+  );
+  expect(await rows.locator("small:first-child").allTextContents()).toEqual(
+    Array(count).fill(city),
+  );
+});

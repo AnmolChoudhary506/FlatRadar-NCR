@@ -828,3 +828,64 @@ td a {
     display: block;
   }
 }
+.areaJump {
+  padding: 12px 18px;
+}
+#areas,
+#results {
+  scroll-margin-top: 18px;
+}
+.areaCities {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+.areaCities section {
+  padding: 16px 20px;
+}
+.areaCities .row {
+  margin-bottom: 12px;
+}
+.areaChoices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.areaChoice {
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: #192331;
+  color: #f1f5f9;
+  border: 1px solid var(--line);
+  font-size: 13px;
+}
+.areaChoice b {
+  color: var(--mint);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.areaChoice:hover,
+.areaChoice[aria-current] {
+  background: #143335;
+  border-color: var(--mint);
+}
+#results a {
+  white-space: nowrap;
+}
+@media (max-width: 800px) {
+  .areaCities {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .areaCities section {
+    padding: 12px;
+  }
+  .areaChoice {
+    padding: 7px;
+    font-size: 12px;
+  }
+  .areaCities h3 {
+    font-size: 17px;
+  }
+}
