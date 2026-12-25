@@ -1,0 +1,18 @@
+create extension if not exists postgis;
+create table localities(id bigint generated always as identity primary key, city text,name text,unique(city,name));
+create table societies(id bigint generated always as identity primary key, locality bigint references localities,name text,unique(locality,name));
+create table properties(id text primary key,society bigint references societies, data jsonb not null, point geometry(Point,4326),status text default 'Active' check(status in ('Active','Stale','Unconfirmed','Inactive')), hidden boolean default false, check(data->>'bhk'='1' and data->>'transaction'='Rent' and data->>'furnishing'='Fully furnished'));
+create index geo on properties using gist(point);
+create index filter_rent on properties(status,((data->>'rent')::numeric));
+create table source_config(source text primary key,enabled boolean default false);
+insert into source_config(source) values ('Magicbricks'),('Housing.com'),('99acres'),('NoBroker'),('Square Yards');
+create table property_sources(source text references source_config, external_id text, property text references properties, data jsonb not null, primary key(source,external_id));
+create index offers on property_sources(property);
+create table amenities(name text primary key);
+create table property_amenities(property text references properties,amenity text references amenities,primary key(property,amenity));
+create table price_history(id bigint generated always as identity primary key,property text references properties,source text, rent numeric, at timestamptz default now());
+create index price_by_home on price_history(property,at);
+create table sync_logs(id bigint generated always as identity primary key,source text,at timestamptz default now(),ok boolean,added int default 0,updated int default 0);
+create table duplicate_candidates(a text references properties,b text references properties,score int,decision text,primary key(a,b));
+create table admin_audit_logs(id bigint generated always as identity primary key,at timestamptz default now(),action text,target text);
+do $$ declare t text; begin foreach t in array array['properties','localities','societies','property_sources','amenities','property_amenities','price_history','sync_logs','source_config','duplicate_candidates','admin_audit_logs'] loop execute format('alter table %I enable row level security',t); execute format('revoke all on %I from anon,authenticated',t);end loop; end $$;

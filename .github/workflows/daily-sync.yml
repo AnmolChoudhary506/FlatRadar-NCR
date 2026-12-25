@@ -1,0 +1,26 @@
+name: Daily authorized imports
+on:
+  schedule:
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: flatradar-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+        env:
+          DATA_MODE: production
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          FEEDS_JSON: ${{ secrets.FEEDS_JSON }}

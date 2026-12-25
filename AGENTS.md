@@ -1,0 +1,1 @@
+Keep demo fixtures separate from production. Never commit credentials. Preserve deny-by-default RLS, exact source attribution and explicit location accuracy. Run lint, type checks, unit tests, the production build and Playwright after changes. Record results in PROJECT_STATUS.md.

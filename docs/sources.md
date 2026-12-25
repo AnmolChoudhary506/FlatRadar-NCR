@@ -1,0 +1,6 @@
+# Access review
+The [reference project](https://github.com/kairothq/flat-finder) separates collection and geographic processing from the map, with society search and source attribution. No code or data reused. No license relied on.
+
+Reviewed available public information including [Magicbricks terms](https://property.magicbricks.com/terms/termsg.html), [Housing terms](https://housing.com/terms-of-use/) and [Square Yards terms](https://www.squareyards.com/terms). For 99acres and NoBroker the search did not establish applicable partner permissions. None of the five supplied an authorized read feed, redistribution or image license, credentials, or confirmed rate limits for this deployment. They remain disabled. Obtain provider-specific permission before implementing collectors. No scraping or automation of listing portals is performed.
+
+OpenFreeMap supplies map styles and vector tiles from OpenStreetMap contributors. Attribution is shown by MapLibre. Heights are estimates. Demo coordinates designate illustrative areas only.

@@ -1,0 +1,7 @@
+2026-12-25
+- Initialized local main and installed pinned dependency graph on Windows.
+- Built independent browsing, analytics and MapLibre UI. Generated illustrative artwork for demo homes.
+- Added server-only SQL, source ingestion, daily workflow and protected administration.
+- Corrected map container sizing and popup event propagation after Chrome tests.
+- Created private GitHub repository and free Mumbai Supabase project. Applied migration using SQL Editor, checked spatial intersection, RLS count and disabled sources.
+- Chose demo default pending secure database connection and feed authorization.

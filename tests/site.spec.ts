@@ -1,0 +1,79 @@
+import { test, expect } from "@playwright/test";
+test("routes and admin lock", async ({ request }) => {
+  for (const path of [
+    "/",
+    "/explore",
+    "/map",
+    "/saved",
+    "/compare",
+    "/insights",
+    "/property/demo-0",
+    "/locality/sector-137",
+    "/about",
+    "/privacy",
+    "/disclaimer",
+    "/sources",
+    "/admin",
+    "/api/properties",
+  ])
+    expect((await request.get(path)).status(), path).toBe(200);
+  expect((await request.post("/api/admin")).status()).toBe(403);
+  expect((await request.get("/api/properties?bounds=bad")).status()).toBe(400);
+});
+test("home and search", async ({ page }) => {
+  await page.goto("/");
+  await page.screenshot({ path: "test-results/home.png" });
+  await page.getByLabel("Location", { exact: true }).fill("Sector 137");
+  await page.getByLabel("Budget").selectOption("20000");
+  await page.getByRole("button", { name: "Explore Properties" }).click();
+  await expect(page.locator("article")).toHaveCount(2);
+  await page.getByRole("button", { name: "Filters", exact: true }).click();
+  await page.getByLabel("Max rent ₹").fill("19000");
+  await page.getByLabel("Bed", { exact: true }).check();
+  await page.getByText("Apply filters").click();
+  await expect(page.locator("article")).toHaveCount(1);
+});
+test("saved and comparison", async ({ page }) => {
+  await page.goto("/property/demo-0");
+  await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {});
+  await page.getByRole("button", { name: "Save", exact: true }).first().click();
+  await page
+    .getByRole("button", { name: "Compare", exact: true })
+    .first()
+    .click();
+  await page.goto("/saved");
+  await page.reload();
+  await expect(page.locator("article")).toHaveCount(1);
+  await page.goto("/compare");
+  await expect(page.locator("table")).toContainText("Palm Residences");
+});
+test("map markers, popup, area", async ({ page }) => {
+  page.on("pageerror", (e) => console.log(e.message));
+  await page.goto("/map");
+  await expect(page.locator(".marker").first()).toBeVisible({ timeout: 12000 });
+  await expect(page.locator(".maplibregl-canvas")).toBeVisible();
+  await page.getByText("2D", { exact: true }).click();
+  await expect(page.getByText("3D", { exact: true })).toBeVisible();
+  await page.locator(".marker").first().click();
+  await expect(page.locator(".popupList")).toContainText("Demo Listing");
+  await page.getByText("Search this area").click();
+  await expect(page).toHaveURL(/bounds=/);
+});
+test("pagination, sorting and empty results", async ({ page }) => {
+  await page.goto("/explore?page=2");
+  await expect(page.locator("article")).toHaveCount(6);
+  await page.getByLabel("Sort", { exact: true }).selectOption("Rent ↑");
+  await expect(page.locator("article").first()).toContainText("14,000");
+  await page.goto("/explore?max=10");
+  await expect(page.getByText(/No apartments/)).toBeVisible();
+});
+test("mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 840 });
+  await page.goto("/");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    390,
+  );
+  await page.getByLabel("Menu", { exact: true }).click();
+  await page.getByRole("link", { name: "Saved", exact: true }).click();
+  await expect(page).toHaveURL(/saved/);
+});
