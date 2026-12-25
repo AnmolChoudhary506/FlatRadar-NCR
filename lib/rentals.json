@@ -3,438 +3,511 @@
     "url": "https://housing.com/rent/21730026-650-sqft-1-bhk-apartment-on-rent-in-sector-62-noida",
     "city": "Noida",
     "locality": "Sector 62",
-    "updated": "2026-12-24"
+    "updated": "2026-12-24",
+    "monthlyRent": 9000
   },
   {
     "url": "https://housing.com/rent/14404430-510-sqft-1-bhk-apartment-on-rent-in-sector-168-noida-v3",
     "city": "Noida",
     "locality": "Sector 168",
-    "updated": "2026-12-23"
+    "updated": "2026-12-23",
+    "monthlyRent": 21000
   },
   {
     "url": "https://housing.com/rent/21655574-420-sqft-1-bhk-apartment-on-rent-in-sector-104-noida",
     "city": "Noida",
     "locality": "Sector 104",
-    "updated": "2026-12-23"
+    "updated": "2026-12-23",
+    "monthlyRent": 12000
   },
   {
     "locality": "Sector 72",
     "city": "Noida",
     "url": "https://housing.com/rent/19983946-650-sqft-1-bhk-apartment-on-rent-in-sector-72-noida",
-    "updated": "2026-12-23"
+    "updated": "2026-12-23",
+    "monthlyRent": 14500
   },
   {
     "locality": "Sector 62",
     "city": "Noida",
     "url": "https://housing.com/rent/21641043-850-sqft-1-bhk-apartment-on-rent-in-sector-62-noida",
-    "updated": "2026-12-23"
+    "updated": "2026-12-23",
+    "monthlyRent": 10000
   },
   {
     "locality": "Sector 62",
     "city": "Noida",
     "url": "https://housing.com/rent/21695577-750-sqft-1-bhk-apartment-on-rent-in-sector-62-noida",
-    "updated": "2026-12-23"
+    "updated": "2026-12-23",
+    "monthlyRent": 10000
   },
   {
     "url": "https://housing.com/rent/20217490-480-sqft-1-bhk-apartment-on-rent-in-sector-168-noida-v2",
     "city": "Noida",
     "locality": "Sector 168",
-    "updated": "2026-12-21"
+    "updated": "2026-12-21",
+    "monthlyRent": 22000
   },
   {
     "url": "https://housing.com/rent/21453910-950-sqft-1-bhk-apartment-on-rent-in-noida-extension-greater-noida",
     "city": "Greater Noida",
     "locality": "Bhangel",
-    "updated": "2026-12-21"
+    "updated": "2026-12-21",
+    "monthlyRent": 11000
   },
   {
     "url": "https://housing.com/rent/21711033-650-sqft-1-bhk-apartment-on-rent-in-sector-62-noida",
     "city": "Noida",
     "locality": "Sector 62",
-    "updated": "2026-12-21"
+    "updated": "2026-12-21",
+    "monthlyRent": 12000
   },
   {
     "locality": "Sector 143",
     "city": "Noida",
     "url": "https://housing.com/rent/19475494-500-sqft-1-bhk-apartment-on-rent-in-sector-143-noida-v3",
-    "updated": "2026-12-21"
+    "updated": "2026-12-21",
+    "monthlyRent": 23100
   },
   {
     "url": "https://housing.com/rent/21704583-391-sqft-1-bhk-apartment-on-rent-in-noida-extension-greater-noida",
     "city": "Greater Noida",
     "locality": "Knowledge Park V",
-    "updated": "2026-12-20"
+    "updated": "2026-12-20",
+    "monthlyRent": 9000
   },
   {
     "locality": "Sector 137",
     "city": "Noida",
     "url": "https://housing.com/rent/10693650-495-sqft-1-bhk-apartment-on-rent-in-sector-137-noida-v2",
-    "updated": "2026-12-20"
+    "updated": "2026-12-20",
+    "monthlyRent": 21000
   },
   {
     "url": "https://housing.com/rent/21696560-495-sqft-1-bhk-apartment-on-rent-in-sector-137-noida",
     "city": "Noida",
     "locality": "Sector 137",
-    "updated": "2026-12-19"
+    "updated": "2026-12-19",
+    "monthlyRent": 21000
   },
   {
     "url": "https://housing.com/rent/21699860-424-sqft-1-bhk-apartment-on-rent-in-sector-137-noida",
     "city": "Noida",
     "locality": "Sector 137",
-    "updated": "2026-12-19"
+    "updated": "2026-12-19",
+    "monthlyRent": 20000
   },
   {
     "locality": "Sector 75",
     "city": "Noida",
     "url": "https://housing.com/rent/21690251-615-sqft-1-bhk-apartment-on-rent-in-sector-75-noida",
-    "updated": "2026-12-18"
+    "updated": "2026-12-18",
+    "monthlyRent": 28500
   },
   {
     "url": "https://housing.com/rent/21331967-408-sqft-1-bhk-apartment-on-rent-in-sector-168-noida",
     "city": "Noida",
     "locality": "Sector 168",
-    "updated": "2026-12-17"
+    "updated": "2026-12-17",
+    "monthlyRent": 19500
   },
   {
     "url": "https://housing.com/rent/21689448-1000-sqft-1-bhk-apartment-on-rent-in-noida-extension-greater-noida",
     "city": "Greater Noida",
     "locality": "Panchsheel Green",
-    "updated": "2026-12-17"
+    "updated": "2026-12-17",
+    "monthlyRent": 15000
   },
   {
     "locality": "Sector 75",
     "city": "Noida",
     "url": "https://housing.com/rent/21682751-550-sqft-1-bhk-apartment-on-rent-in-sector-75-noida",
-    "updated": "2026-12-17"
+    "updated": "2026-12-17",
+    "monthlyRent": 29000
   },
   {
     "locality": "Sector 73",
     "city": "Noida",
     "url": "https://housing.com/rent/21688271-650-sqft-1-bhk-apartment-on-rent-in-sector-73-noida",
-    "updated": "2026-12-17"
+    "updated": "2026-12-17",
+    "monthlyRent": 20000
   },
   {
     "url": "https://housing.com/rent/20517784-530-sqft-1-bhk-apartment-on-rent-in-sector-168-noida-v2",
     "city": "Noida",
     "locality": "Sector 168",
-    "updated": "2026-12-16"
+    "updated": "2026-12-16",
+    "monthlyRent": 30000
   },
   {
     "url": "https://housing.com/rent/21520193-650-sqft-1-bhk-apartment-on-rent-in-noida-extension-greater-noida",
     "city": "Greater Noida",
     "locality": "Sector 1, Greater Noida West",
-    "updated": "2026-12-16"
+    "updated": "2026-12-16",
+    "monthlyRent": 12000
   },
   {
     "url": "https://housing.com/rent/21677175-550-sqft-1-bhk-apartment-on-rent-in-noida-extension-noida",
     "city": "Greater Noida",
     "locality": "Techzone IV",
-    "updated": "2026-12-16"
+    "updated": "2026-12-16",
+    "monthlyRent": 23000
   },
   {
     "locality": "Techzone IV",
     "city": "Greater Noida",
     "url": "https://housing.com/rent/19651850-580-sqft-1-bhk-apartment-on-rent-in-noida-extension-greater-noida",
-    "updated": "2026-12-16"
+    "updated": "2026-12-16",
+    "monthlyRent": 21000
   },
   {
     "locality": "Techzone IV",
     "city": "Greater Noida",
     "url": "https://housing.com/rent/21165830-480-sqft-1-bhk-apartment-on-rent-in-noida-extension-greater-noida",
-    "updated": "2026-12-16"
+    "updated": "2026-12-16",
+    "monthlyRent": 21000
   },
   {
     "locality": "Sector 143",
     "city": "Noida",
     "url": "https://housing.com/rent/21332378-494-sqft-1-bhk-apartment-on-rent-in-sector-143-noida",
-    "updated": "2026-12-16"
+    "updated": "2026-12-16",
+    "monthlyRent": 22000
   },
   {
     "locality": "Techzone IV",
     "city": "Greater Noida",
     "url": "https://housing.com/rent/21514183-540-sqft-1-bhk-apartment-on-rent-in-noida-extension-greater-noida",
-    "updated": "2026-12-16"
+    "updated": "2026-12-16",
+    "monthlyRent": 19000
   },
   {
     "locality": "Sector 50",
     "city": "Noida",
     "url": "https://housing.com/rent/21563417-950-sqft-1-bhk-apartment-on-rent-in-sector-50-noida",
-    "updated": "2026-12-16"
+    "updated": "2026-12-16",
+    "monthlyRent": 8000
   },
   {
     "locality": "Sector 120",
     "city": "Noida",
     "url": "https://housing.com/rent/21678994-585-sqft-1-bhk-apartment-on-rent-in-sector-120-noida",
-    "updated": "2026-12-16"
+    "updated": "2026-12-16",
+    "monthlyRent": 26000
   },
   {
     "url": "https://housing.com/rent/21616182-690-sqft-1-bhk-apartment-on-rent-in-knowledge-park-3-greater-noida",
     "city": "Greater Noida",
     "locality": "Knowledge Park III",
-    "updated": "2026-12-15"
+    "updated": "2026-12-15",
+    "monthlyRent": 25000
   },
   {
     "url": "https://housing.com/rent/21666024-420-sqft-1-bhk-apartment-on-rent-in-sector-137-noida",
     "city": "Noida",
     "locality": "Sector 137",
-    "updated": "2026-12-15"
+    "updated": "2026-12-15",
+    "monthlyRent": 20000
   },
   {
     "locality": "Sector 76",
     "city": "Noida",
     "url": "https://housing.com/rent/21652059-550-sqft-1-bhk-apartment-on-rent-in-sector-76-noida",
-    "updated": "2026-12-15"
+    "updated": "2026-12-15",
+    "monthlyRent": 16000
   },
   {
     "locality": "Sector 168",
     "city": "Noida",
     "url": "https://housing.com/rent/20981723-495-sqft-1-bhk-apartment-on-rent-in-sector-168-noida-v2",
-    "updated": "2026-12-13"
+    "updated": "2026-12-13",
+    "monthlyRent": 22500
   },
   {
     "locality": "Sector 51",
     "city": "Noida",
     "url": "https://housing.com/rent/21618693-650-sqft-1-bhk-apartment-on-rent-in-sector-51-noida",
-    "updated": "2026-12-13"
+    "updated": "2026-12-13",
+    "monthlyRent": 10000
   },
   {
     "locality": "Sector 62",
     "city": "Noida",
     "url": "https://housing.com/rent/21646717-760-sqft-1-bhk-apartment-on-rent-in-sector-62-noida",
-    "updated": "2026-12-13"
+    "updated": "2026-12-13",
+    "monthlyRent": 9000
   },
   {
     "locality": "Sector 168",
     "city": "Noida",
     "url": "https://housing.com/rent/21659741-506-sqft-1-bhk-apartment-on-rent-in-sector-168-noida",
-    "updated": "2026-12-13"
+    "updated": "2026-12-13",
+    "monthlyRent": 26500
   },
   {
     "locality": "Sector 168",
     "city": "Noida",
     "url": "https://housing.com/rent/21660068-685-sqft-1-bhk-apartment-on-rent-in-sector-168-noida",
-    "updated": "2026-12-13"
+    "updated": "2026-12-13",
+    "monthlyRent": 32500
   },
   {
     "locality": "Sector 62",
     "city": "Noida",
     "url": "https://housing.com/rent/21654136-650-sqft-1-bhk-apartment-on-rent-in-sector-62-noida",
-    "updated": "2026-12-12"
+    "updated": "2026-12-12",
+    "monthlyRent": 12000
   },
   {
     "locality": "Sector 3, Greater Noida West",
     "city": "Greater Noida",
     "url": "https://housing.com/rent/21656724-611-sqft-1-bhk-apartment-on-rent-in-noida-extension-noida",
-    "updated": "2026-12-12"
+    "updated": "2026-12-12",
+    "monthlyRent": 25000
   },
   {
     "locality": "Surajpur",
     "city": "Greater Noida",
     "url": "https://housing.com/rent/19112408-550-sqft-1-bhk-apartment-on-rent-in-surajpur-noida-v3",
-    "updated": "2026-12-11"
+    "updated": "2026-12-11",
+    "monthlyRent": 15000
   },
   {
     "locality": "Sector 62",
     "city": "Noida",
     "url": "https://housing.com/rent/19526108-750-sqft-1-bhk-apartment-on-rent-in-sector-62-noida",
-    "updated": "2026-12-11"
+    "updated": "2026-12-11",
+    "monthlyRent": 10000
   },
   {
     "locality": "Sector 75",
     "city": "Noida",
     "url": "https://housing.com/rent/21233537-650-sqft-1-bhk-apartment-on-rent-in-sector-75-noida",
-    "updated": "2026-12-11"
+    "updated": "2026-12-11",
+    "monthlyRent": 31000
   },
   {
     "locality": "Sector 137",
     "city": "Noida",
     "url": "https://housing.com/rent/21501131-500-sqft-1-bhk-apartment-on-rent-in-sector-137-noida",
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "monthlyRent": 21000
   },
   {
     "locality": "Sector 76",
     "city": "Noida",
     "url": "https://housing.com/rent/21606302-510-sqft-1-bhk-apartment-on-rent-in-sector-76-noida",
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "monthlyRent": 17000
   },
   {
     "locality": "Sector 16C, Greater Noida West",
     "city": "Greater Noida",
     "url": "https://housing.com/rent/21634095-450-sqft-1-bhk-apartment-on-rent-in-noida-extension-noida",
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "monthlyRent": 19000
   },
   {
     "locality": "Sector 62",
     "city": "Noida",
     "url": "https://housing.com/rent/21639852-620-sqft-1-bhk-apartment-on-rent-in-sector-62-noida",
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "monthlyRent": 14000
   },
   {
     "locality": "Sector 143",
     "city": "Noida",
     "url": "https://housing.com/rent/21640418-400-sqft-1-bhk-apartment-on-rent-in-sector-143-noida",
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "monthlyRent": 23000
   },
   {
     "locality": "Sector 137",
     "city": "Noida",
     "url": "https://housing.com/rent/21640479-449-sqft-1-bhk-apartment-on-rent-in-sector-137-noida",
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "monthlyRent": 25000
   },
   {
     "locality": "Sector 137",
     "city": "Noida",
     "url": "https://housing.com/rent/21640576-400-sqft-1-bhk-apartment-on-rent-in-sector-137-noida",
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "monthlyRent": 20000
   },
   {
     "locality": "Sector 137",
     "city": "Noida",
     "url": "https://housing.com/rent/21640661-454-sqft-1-bhk-apartment-on-rent-in-sector-137-noida",
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "monthlyRent": 20000
   },
   {
     "locality": "Sector 137",
     "city": "Noida",
     "url": "https://housing.com/rent/21643695-495-sqft-1-bhk-apartment-on-rent-in-sector-137-noida",
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "monthlyRent": 24000
   },
   {
     "locality": "Sector 120",
     "city": "Noida",
     "url": "https://housing.com/rent/19977743-490-sqft-1-bhk-apartment-on-rent-in-sector-120-noida",
-    "updated": "2026-12-09"
+    "updated": "2026-12-09",
+    "monthlyRent": 24500
   },
   {
     "locality": "Sector 49",
     "city": "Noida",
     "url": "https://housing.com/rent/21285881-750-sqft-1-bhk-apartment-on-rent-in-sector-49-noida",
-    "updated": "2026-12-09"
+    "updated": "2026-12-09",
+    "monthlyRent": 18000
   },
   {
     "locality": "Sector 3, Greater Noida West",
     "city": "Greater Noida",
     "url": "https://housing.com/rent/21288537-600-sqft-1-bhk-apartment-on-rent-in-noida-extension-greater-noida",
-    "updated": "2026-12-09"
+    "updated": "2026-12-09",
+    "monthlyRent": 8000
   },
   {
     "locality": "Sector 50",
     "city": "Noida",
     "url": "https://housing.com/rent/21611059-400-sqft-1-bhk-apartment-on-rent-in-sector-50-noida",
-    "updated": "2026-12-09"
+    "updated": "2026-12-09",
+    "monthlyRent": 11000
   },
   {
     "locality": "Sector 137",
     "city": "Noida",
     "url": "https://housing.com/rent/21633065-350-sqft-1-bhk-apartment-on-rent-in-sector-137-noida",
-    "updated": "2026-12-09"
+    "updated": "2026-12-09",
+    "monthlyRent": 20000
   },
   {
     "locality": "Sector 1, Greater Noida West",
     "city": "Greater Noida",
     "url": "https://housing.com/rent/21280718-598-sqft-1-bhk-apartment-on-rent-in-noida-extension-greater-noida",
-    "updated": "2026-12-08"
+    "updated": "2026-12-08",
+    "monthlyRent": 18000
   },
   {
     "locality": "Sector 137",
     "city": "Noida",
     "url": "https://housing.com/rent/21598266-681-sqft-1-bhk-apartment-on-rent-in-sector-137-noida",
-    "updated": "2026-12-08"
+    "updated": "2026-12-08",
+    "monthlyRent": 12000
   },
   {
     "locality": "Sector 1, Greater Noida West",
     "city": "Greater Noida",
     "url": "https://housing.com/rent/21604742-595-sqft-1-bhk-apartment-on-rent-in-noida-extension-greater-noida",
-    "updated": "2026-12-08"
+    "updated": "2026-12-08",
+    "monthlyRent": 21000
   },
   {
     "locality": "Sector 73",
     "city": "Noida",
     "url": "https://housing.com/rent/21623793-550-sqft-1-bhk-apartment-on-rent-in-sector-73-noida",
-    "updated": "2026-12-08"
+    "updated": "2026-12-08",
+    "monthlyRent": 17000
   },
   {
     "locality": "Sector 104",
     "city": "Noida",
     "url": "https://housing.com/rent/21627484-530-sqft-1-bhk-apartment-on-rent-in-sector-104-noida",
-    "updated": "2026-12-08"
+    "updated": "2026-12-08",
+    "monthlyRent": 20000
   },
   {
     "locality": "Sector 137",
     "city": "Noida",
     "url": "https://housing.com/rent/21629609-400-sqft-1-bhk-apartment-on-rent-in-sector-137-noida",
-    "updated": "2026-12-08"
+    "updated": "2026-12-08",
+    "monthlyRent": 20000
   },
   {
     "locality": "Sector 104",
     "city": "Noida",
     "url": "https://housing.com/rent/21514362-550-sqft-1-bhk-apartment-on-rent-in-sector-104-noida",
-    "updated": "2026-12-07"
+    "updated": "2026-12-07",
+    "monthlyRent": 21000
   },
   {
     "locality": "Sector 104",
     "city": "Noida",
     "url": "https://housing.com/rent/21615707-591-sqft-1-bhk-apartment-on-rent-in-sector-104-noida",
-    "updated": "2026-12-07"
+    "updated": "2026-12-07",
+    "monthlyRent": 14000
   },
   {
     "locality": "Sector 137",
     "city": "Noida",
     "url": "https://housing.com/rent/21239761-440-sqft-1-bhk-apartment-on-rent-in-sector-137-noida",
-    "updated": "2026-12-06"
+    "updated": "2026-12-06",
+    "monthlyRent": 23000
   },
   {
     "locality": "Sector 78",
     "city": "Noida",
     "url": "https://housing.com/rent/21261187-500-sqft-1-bhk-apartment-on-rent-in-sector-78-noida",
-    "updated": "2026-12-06"
+    "updated": "2026-12-06",
+    "monthlyRent": 26000
   },
   {
     "locality": "Sector 73",
     "city": "Noida",
     "url": "https://housing.com/rent/21572189-750-sqft-1-bhk-apartment-on-rent-in-sector-73-noida",
-    "updated": "2026-12-06"
+    "updated": "2026-12-06",
+    "monthlyRent": 17000
   },
   {
     "locality": "Knowledge Park III",
     "city": "Greater Noida",
     "url": "https://housing.com/rent/21599286-390-sqft-1-bhk-apartment-on-rent-in-knowledge-park-3-greater-noida",
-    "updated": "2026-12-06"
+    "updated": "2026-12-06",
+    "monthlyRent": 17000
   },
   {
     "locality": "Knowledge Park III",
     "city": "Greater Noida",
     "url": "https://housing.com/rent/21614046-380-sqft-1-bhk-apartment-on-rent-in-knowledge-park-3-greater-noida",
-    "updated": "2026-12-06"
+    "updated": "2026-12-06",
+    "monthlyRent": 18000
   },
   {
     "locality": "Sector 119",
     "city": "Noida",
     "url": "https://housing.com/rent/21615638-950-sqft-1-bhk-apartment-on-rent-in-sector-119-noida",
-    "updated": "2026-12-06"
+    "updated": "2026-12-06",
+    "monthlyRent": 28000
   },
   {
     "locality": "Knowledge Park III",
     "city": "Greater Noida",
     "url": "https://housing.com/rent/21616118-360-sqft-1-bhk-apartment-on-rent-in-knowledge-park-3-greater-noida",
-    "updated": "2026-12-06"
+    "updated": "2026-12-06",
+    "monthlyRent": 18000
   },
   {
     "locality": "Sector 76",
     "city": "Noida",
     "url": "https://housing.com/rent/21599547-815-sqft-1-bhk-apartment-on-rent-in-sector-76-noida",
-    "updated": "2026-12-05"
+    "updated": "2026-12-05",
+    "monthlyRent": 12000
   },
   {
     "locality": "Sector 119",
     "city": "Noida",
     "url": "https://housing.com/rent/21608487-690-sqft-1-bhk-apartment-on-rent-in-sector-119-noida",
-    "updated": "2026-12-05"
+    "updated": "2026-12-05",
+    "monthlyRent": 28000
   },
   {
     "locality": "Sector 73",
     "city": "Noida",
     "url": "https://housing.com/rent/21609405-430-sqft-1-bhk-apartment-on-rent-in-sector-73-noida",
-    "updated": "2026-12-05"
+    "updated": "2026-12-05",
+    "monthlyRent": 14500
   }
 ]

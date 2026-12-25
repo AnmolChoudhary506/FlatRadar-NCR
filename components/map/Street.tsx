@@ -8,6 +8,7 @@ type Ad = {
   city: string;
   locality: string;
   updated: string;
+  monthlyRent?: number | null;
 };
 export default function Street({
   ads,
@@ -111,7 +112,15 @@ export default function Street({
               a.href = x.url;
               a.target = "_blank";
               a.rel = "noopener noreferrer";
-              a.textContent = "Housing.com #" + x.id + " · " + x.updated + " ↗";
+              a.textContent =
+                (x.monthlyRent
+                  ? money(x.monthlyRent) + " / month · "
+                  : "Rent not listed · ") +
+                "Housing.com #" +
+                x.id +
+                " · " +
+                x.updated +
+                " ↗";
             }
             popup.append(a);
           }

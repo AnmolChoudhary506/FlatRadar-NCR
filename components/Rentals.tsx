@@ -1,7 +1,7 @@
 import Street from "./map/Street";
 import Link from "next/link";
 import { ArrowUpRight, MapPin, ArrowRight } from "lucide-react";
-import { cities, clean } from "@/lib/model";
+import { cities, clean, money } from "@/lib/model";
 import { listings } from "@/lib/rentals";
 export default function Rentals({
   today,
@@ -99,8 +99,9 @@ export default function Rentals({
         )}
       </div>
       <p>
-        Direct links to Housing.com ads in Noida and Greater Noida. Dates are
-        from the source. Confirm rent and availability with the advertiser.
+        Direct links to Housing.com ads in Noida and Greater Noida. Monthly
+        asking rents and dates are from the ads. Extra charges may apply.
+        Confirm rent and availability with the advertiser.
       </p>
       {!preview && (
         <>
@@ -164,6 +165,15 @@ export default function Rentals({
                 {r.city}
               </small>
               <h3>{r.locality}</h3>
+              <div className="adPrice">
+                {r.monthlyRent != null ? (
+                  <>
+                    <strong>{money(r.monthlyRent)}</strong> / month
+                  </>
+                ) : (
+                  "Rent not listed"
+                )}
+              </div>
               <small>1 BHK · Fully furnished</small>
               <small>
                 Source updated{" "}

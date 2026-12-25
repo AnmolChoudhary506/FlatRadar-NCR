@@ -7,6 +7,7 @@ type AreaPin = {
   city: string;
   locality: string;
   updated: string;
+  monthlyRent?: number | null;
   url: string;
   coords: [number, number];
 };
@@ -158,6 +159,10 @@ export default function Radar({
               link.rel = "noopener noreferrer";
               link.textContent =
                 x.locality +
+                " · " +
+                (x.monthlyRent
+                  ? money(x.monthlyRent) + " / month"
+                  : "Rent not listed") +
                 " · Housing.com #" +
                 x.id +
                 " · " +

@@ -189,3 +189,46 @@ test("area counts open the exact matching city and sector", async ({
     Array(count).fill(city),
   );
 });
+
+import { readFileSync } from "node:fs";
+test("monthly asking rent matches the exact ad without opening it", async ({
+  page,
+}) => {
+  const records: {
+    url: string;
+    monthlyRent?: number | null;
+    updated: string;
+  }[] = JSON.parse(readFileSync("lib/rentals.json", "utf8"));
+  const today = Date.parse(
+    new Date(Date.now() + 19800000).toISOString().slice(0, 10),
+  );
+  const expected = new Map(
+    records
+      .filter((r) => {
+        const age = today - Date.parse(r.updated);
+        return age >= 0 && age <= 21 * 86400000;
+      })
+      .map((r) => [r.url, r.monthlyRent]),
+  );
+  for (const path of ["/rentals", "/"]) {
+    await page.goto(path);
+    const cards = await page.locator(".rentalLink").evaluateAll((nodes) =>
+      nodes.map((n) => ({
+        url: n.getAttribute("href")!,
+        price: n.querySelector(".adPrice")?.textContent,
+      })),
+    );
+    if (path === "/rentals") expect(cards.length).toBe(expected.size);
+    for (const { url, price } of cards) {
+      expect(expected.has(url)).toBe(true);
+      const amount = expected.get(url);
+      expect(price).toBe(
+        amount
+          ? String.fromCharCode(8377) +
+              amount.toLocaleString("en-IN") +
+              " / month"
+          : "Rent not listed",
+      );
+    }
+  }
+});

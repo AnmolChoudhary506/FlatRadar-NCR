@@ -7,6 +7,7 @@ export const rentalSchema = z
     city: z.enum(cities),
     locality: z.string().trim().min(2).max(75),
     updated: z.iso.date(),
+    monthlyRent: z.number().int().positive().nullish(),
     url: z
       .string()
       .regex(
