@@ -3,7 +3,7 @@ import { Radar } from "lucide-react";
 import Rentals from "@/components/Rentals";
 import { istDate } from "@/lib/rentals";
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Recent 1 BHK rental ads · FlatRadar NCR" };
+export const metadata = { title: "Recent 1 BHK rental ads · 1 bhk flat for Ankit bhai" };
 export default async function Page({
   searchParams,
 }: {
@@ -16,7 +16,7 @@ export default async function Page({
         <nav>
           <Link className="brand" href="/">
             <Radar />
-            FlatRadar <b>NCR</b>
+            <span>1 bhk flat for <b>Ankit bhai</b></span>
           </Link>
           <Link href="/">Back home</Link>
         </nav>

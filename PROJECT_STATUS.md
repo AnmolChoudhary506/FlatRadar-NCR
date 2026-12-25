@@ -19,3 +19,4 @@ Added /rentals and homepage entry points for 16 recent publicly indexed Housing.
 
 ## Rental map and additional listings
 Reproduced the production vector worker failure in Chrome. The build now serves its matching worker locally. Added Leaflet fallback for failed WebGL and a separate street map on /rentals. /map shows external ads grouped by approximate area, with price demos retained at /map?demo=1. Added 57 more distinct Housing.com ad URLs for a total of 73 on 25 December (55 Noida, 18 Greater Noida). Indexed ads can expire, overlap or be inaccurate. No confirmed apartment positions or availability. Map references are in docs/map.md. Tests passed locally including lint, TypeScript, production build, eight unit tests and ten Playwright checks covering worker tiles, fallback and mobile map links.
+Renamed the website to 1 bhk flat for Ankit bhai. Local production build, lint, TypeScript, 8 unit tests and 10 browser tests passed.

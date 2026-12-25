@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 export default function Page() {
   return (
     <main>
-      <h2>FlatRadar administration</h2>
+      <h2>1 bhk flat for Ankit bhai administration</h2>
       {live &&
       process.env.DATABASE_URL &&
       (process.env.ADMIN_SECRET?.length || 0) >= 32 ? (
@@ -16,7 +16,7 @@ export default function Page() {
           required.
         </section>
       )}
-      <Link href="/">Back to FlatRadar</Link>
+      <Link href="/">Back to 1 bhk flat for Ankit bhai</Link>
     </main>
   );
 }

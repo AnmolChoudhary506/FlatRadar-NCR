@@ -148,7 +148,7 @@ export default function Site({
         <nav>
           <Link href="/" className="brand">
             <Radar />
-            FlatRadar <b>NCR</b>
+            <span>1 bhk flat for <b>Ankit bhai</b></span>
           </Link>
           <div className={menu ? "links show" : "links"}>
             {links.map(([k, l, I]) => (
@@ -413,7 +413,7 @@ export default function Site({
           )}
           {route === "about" && (
             <section>
-              FlatRadar NCR · Find Your Next Home. Explore fully furnished
+              1 bhk flat for Ankit bhai · Find Your Next Home. Explore fully furnished
               one-bedroom flats for rent across Noida and Greater Noida. We do
               not handle payments or bookings.
             </section>
@@ -440,7 +440,7 @@ export default function Site({
       )}
       {!map && (
         <footer>
-          <Link href="/">FlatRadar NCR</Link>
+          <Link href="/">1 bhk flat for Ankit bhai</Link>
           {["about", "sources", "privacy", "disclaimer", "admin"].map((x) => (
             <Link href={"/" + x} key={x}>
               {x}

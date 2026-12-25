@@ -814,3 +814,17 @@ td a {
     padding: 4px 7px;
   }
 }
+
+.brand span {
+  line-height: 1.15;
+  font-size: clamp(17px, 1.75vw, 23px);
+  letter-spacing: -0.04em;
+}
+.brand b {
+  white-space: nowrap;
+}
+@media (max-width: 520px), (min-width: 981px) and (max-width: 1150px) {
+  .brand b {
+    display: block;
+  }
+}
